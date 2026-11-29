@@ -374,7 +374,7 @@ public class CreateShipment201Response {
   }
 
   /**
-   * Parties involved in the shipment (sender, receiver, etc.).
+   * Parties involved in the shipment (sender, receiver, etc.). An address taken from an order can have blank fields; the shipment cannot be sent until they are filled in.
    * @return parties
    */
   @javax.annotation.Nonnull

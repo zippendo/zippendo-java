@@ -44,7 +44,10 @@ import com.zippendo.sdk.ApiClient;
   CreateShippingQuoteRequestItemsInner.JSON_PROPERTY_GRAMS,
   CreateShippingQuoteRequestItemsInner.JSON_PROPERTY_PRICE,
   CreateShippingQuoteRequestItemsInner.JSON_PROPERTY_PRODUCT_ID,
-  CreateShippingQuoteRequestItemsInner.JSON_PROPERTY_VARIANT_ID
+  CreateShippingQuoteRequestItemsInner.JSON_PROPERTY_VARIANT_ID,
+  CreateShippingQuoteRequestItemsInner.JSON_PROPERTY_LENGTH_CM,
+  CreateShippingQuoteRequestItemsInner.JSON_PROPERTY_WIDTH_CM,
+  CreateShippingQuoteRequestItemsInner.JSON_PROPERTY_HEIGHT_CM
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.24.0")
 public class CreateShippingQuoteRequestItemsInner {
@@ -72,6 +75,18 @@ public class CreateShippingQuoteRequestItemsInner {
 
   public static final String JSON_PROPERTY_VARIANT_ID = "variantId";
   private JsonNullable<String> variantId = JsonNullable.<String>undefined();
+
+  public static final String JSON_PROPERTY_LENGTH_CM = "lengthCm";
+  @javax.annotation.Nullable
+  private BigDecimal lengthCm;
+
+  public static final String JSON_PROPERTY_WIDTH_CM = "widthCm";
+  @javax.annotation.Nullable
+  private BigDecimal widthCm;
+
+  public static final String JSON_PROPERTY_HEIGHT_CM = "heightCm";
+  @javax.annotation.Nullable
+  private BigDecimal heightCm;
 
   public CreateShippingQuoteRequestItemsInner() { 
   }
@@ -272,6 +287,81 @@ public class CreateShippingQuoteRequestItemsInner {
   }
 
 
+  public CreateShippingQuoteRequestItemsInner lengthCm(@javax.annotation.Nullable BigDecimal lengthCm) {
+    this.lengthCm = lengthCm;
+    return this;
+  }
+
+  /**
+   * Per-unit length in centimetres. 0 means unknown.
+   * minimum: 0
+   * @return lengthCm
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_LENGTH_CM, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public BigDecimal getLengthCm() {
+    return lengthCm;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_LENGTH_CM, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setLengthCm(@javax.annotation.Nullable BigDecimal lengthCm) {
+    this.lengthCm = lengthCm;
+  }
+
+
+  public CreateShippingQuoteRequestItemsInner widthCm(@javax.annotation.Nullable BigDecimal widthCm) {
+    this.widthCm = widthCm;
+    return this;
+  }
+
+  /**
+   * Per-unit width in centimetres. 0 means unknown.
+   * minimum: 0
+   * @return widthCm
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_WIDTH_CM, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public BigDecimal getWidthCm() {
+    return widthCm;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_WIDTH_CM, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setWidthCm(@javax.annotation.Nullable BigDecimal widthCm) {
+    this.widthCm = widthCm;
+  }
+
+
+  public CreateShippingQuoteRequestItemsInner heightCm(@javax.annotation.Nullable BigDecimal heightCm) {
+    this.heightCm = heightCm;
+    return this;
+  }
+
+  /**
+   * Per-unit height in centimetres. 0 means unknown.
+   * minimum: 0
+   * @return heightCm
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_HEIGHT_CM, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public BigDecimal getHeightCm() {
+    return heightCm;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_HEIGHT_CM, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setHeightCm(@javax.annotation.Nullable BigDecimal heightCm) {
+    this.heightCm = heightCm;
+  }
+
+
   /**
    * Return true if this createShippingQuote_request_items_inner object is equal to o.
    */
@@ -290,7 +380,10 @@ public class CreateShippingQuoteRequestItemsInner {
         Objects.equals(this.grams, createShippingQuoteRequestItemsInner.grams) &&
         Objects.equals(this.price, createShippingQuoteRequestItemsInner.price) &&
         equalsNullable(this.productId, createShippingQuoteRequestItemsInner.productId) &&
-        equalsNullable(this.variantId, createShippingQuoteRequestItemsInner.variantId);
+        equalsNullable(this.variantId, createShippingQuoteRequestItemsInner.variantId) &&
+        Objects.equals(this.lengthCm, createShippingQuoteRequestItemsInner.lengthCm) &&
+        Objects.equals(this.widthCm, createShippingQuoteRequestItemsInner.widthCm) &&
+        Objects.equals(this.heightCm, createShippingQuoteRequestItemsInner.heightCm);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -299,7 +392,7 @@ public class CreateShippingQuoteRequestItemsInner {
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, hashCodeNullable(sku), quantity, grams, price, hashCodeNullable(productId), hashCodeNullable(variantId));
+    return Objects.hash(name, hashCodeNullable(sku), quantity, grams, price, hashCodeNullable(productId), hashCodeNullable(variantId), lengthCm, widthCm, heightCm);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -320,6 +413,9 @@ public class CreateShippingQuoteRequestItemsInner {
     sb.append("    price: ").append(toIndentedString(price)).append("\n");
     sb.append("    productId: ").append(toIndentedString(productId)).append("\n");
     sb.append("    variantId: ").append(toIndentedString(variantId)).append("\n");
+    sb.append("    lengthCm: ").append(toIndentedString(lengthCm)).append("\n");
+    sb.append("    widthCm: ").append(toIndentedString(widthCm)).append("\n");
+    sb.append("    heightCm: ").append(toIndentedString(heightCm)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -397,6 +493,21 @@ public class CreateShippingQuoteRequestItemsInner {
     // add `variantId` to the URL query string
     if (getVariantId() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%svariantId%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getVariantId()))));
+    }
+
+    // add `lengthCm` to the URL query string
+    if (getLengthCm() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%slengthCm%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getLengthCm()))));
+    }
+
+    // add `widthCm` to the URL query string
+    if (getWidthCm() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%swidthCm%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getWidthCm()))));
+    }
+
+    // add `heightCm` to the URL query string
+    if (getHeightCm() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sheightCm%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getHeightCm()))));
     }
 
     return joiner.toString();

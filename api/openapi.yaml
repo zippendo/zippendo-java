@@ -3418,7 +3418,7 @@ paths:
           example: carr_01HZX9K2QF
           type: string
         style: form
-      - description: Search by rule name.
+      - description: Search by rule name or internal name.
         explode: true
         in: query
         name: search
@@ -7955,6 +7955,7 @@ components:
           - SHIPMENT_NOT_READY_TO_SHIP
           - SCAN_PRINTER_NOT_SET
           - SHIPMENT_SERVICE_POINT_REQUIRED
+          - SHIPMENT_ADDRESS_INCOMPLETE
           - SHIPMENT_SEND_NOT_ATTEMPTED
           - PARCEL_NOT_FOUND
           - PARCEL_INVALID_SPLIT
@@ -10660,6 +10661,96 @@ components:
       - $ref: "#/components/schemas/listShippingRules_200_response_data_inner_conditions_inner_oneOf_2"
       - $ref: "#/components/schemas/listShippingRules_200_response_data_inner_conditions_inner_oneOf_3"
       - $ref: "#/components/schemas/listShippingRules_200_response_data_inner_conditions_inner_oneOf_4"
+    listShippingRules_200_response_data_inner_availability_inner_oneOf:
+      additionalProperties: false
+      properties:
+        type:
+          description: Availability condition type
+          enum:
+          - products
+          example: products
+          type: string
+        match:
+          description: "`containsAny`: at least one cart item matches a listed SKU.\
+            \ `containsAll`: every listed SKU is in the cart. `containsNone`: no cart\
+            \ item matches a listed SKU. `containsOnly`: every cart item matches a\
+            \ listed SKU."
+          enum:
+          - containsAny
+          - containsAll
+          - containsNone
+          - containsOnly
+          example: containsNone
+          type: string
+        skus:
+          description: The SKUs the condition looks for
+          example:
+          - SOFA-*
+          - TABLE-140
+          items:
+            description: "A SKU, or a SKU prefix ending in `*`. Case-insensitive."
+            example: SOFA-*
+            maxLength: 100
+            minLength: 1
+            type: string
+          maxItems: 500
+          minItems: 1
+          type: array
+      required:
+      - match
+      - skus
+      - type
+      type: object
+    listShippingRules_200_response_data_inner_availability_inner_oneOf_1:
+      additionalProperties: false
+      properties:
+        type:
+          description: Availability condition type
+          enum:
+          - dimensions
+          example: dimensions
+          type: string
+        match:
+          description: "`allItemsFit`: every cart item fits within the size, in any\
+            \ orientation. `anyItemExceeds`: at least one item does not. Items without\
+            \ dimensions count as fitting."
+          enum:
+          - allItemsFit
+          - anyItemExceeds
+          example: allItemsFit
+          type: string
+        lengthCm:
+          description: Length in cm
+          example: 100
+          exclusiveMinimum: true
+          maximum: 10000
+          minimum: 0
+          type: number
+        widthCm:
+          description: Width in cm
+          example: 50
+          exclusiveMinimum: true
+          maximum: 10000
+          minimum: 0
+          type: number
+        heightCm:
+          description: Height in cm
+          example: 50
+          exclusiveMinimum: true
+          maximum: 10000
+          minimum: 0
+          type: number
+      required:
+      - heightCm
+      - lengthCm
+      - match
+      - type
+      - widthCm
+      type: object
+    listShippingRules_200_response_data_inner_availability_inner:
+      oneOf:
+      - $ref: "#/components/schemas/listShippingRules_200_response_data_inner_availability_inner_oneOf"
+      - $ref: "#/components/schemas/listShippingRules_200_response_data_inner_availability_inner_oneOf_1"
     listShippingRules_200_response_data_inner_carrier:
       additionalProperties: false
       example:
@@ -10743,6 +10834,7 @@ components:
       example:
         id: rule_01HZX9K2QF
         name: Retur DK
+        internalName: GLS retur DK
       nullable: true
       properties:
         id:
@@ -10753,8 +10845,14 @@ components:
           description: Return shipping rule name
           example: Retur DK
           type: string
+        internalName:
+          description: Return shipping rule's internal name
+          example: GLS retur DK
+          nullable: true
+          type: string
       required:
       - id
+      - internalName
       - name
       type: object
     listShippingRules_200_response_data_inner:
@@ -10762,6 +10860,7 @@ components:
       example:
         id: rule_01HZX9K2QF
         name: Standard DK
+        internalName: GLS DK under 100
         description: Standard levering i Danmark
         translations:
           da:
@@ -10769,6 +10868,8 @@ components:
             description: Leveres inden for 1-2 hverdage
           de:
             name: Lieferung bis zur Haustür
+          es:
+            name: Entrega a domicilio
         direction: outbound
         carrierId: carr_01HZX9K2QF
         productId: PNL13
@@ -10791,6 +10892,11 @@ components:
         - type: flatRate
           shippingPrice: 39
           currency: DKK
+        availability:
+        - type: products
+          match: containsNone
+          skus:
+          - SOFA-*
         generateProformaInvoice: false
         generateCommercialInvoice: false
         generatePackingList: false
@@ -10845,6 +10951,7 @@ components:
         returnShippingRule:
           id: rule_01HZX9K2QF
           name: Retur DK
+          internalName: GLS retur DK
       properties:
         id:
           description: Unique shipping rule identifier
@@ -10855,6 +10962,12 @@ components:
           example: Standard DK
           minLength: 1
           type: string
+        internalName:
+          description: "Your own label for the rule in lists and pickers. Checkout\
+            \ shows `name`, never this."
+          example: GLS DK under 100
+          nullable: true
+          type: string
         description:
           description: Optional description
           example: Standard levering i Danmark
@@ -10864,13 +10977,16 @@ components:
           additionalProperties:
             $ref: "#/components/schemas/listShippingRules_200_response_data_inner_translations_value"
           default: {}
-          description: Checkout name and description per language
+          description: "Checkout name and description per language, keyed by ISO 639-1\
+            \ language code"
           example:
             da:
               name: Levering til døren
               description: Leveres inden for 1-2 hverdage
             de:
               name: Lieferung bis zur Haustür
+            es:
+              name: Entrega a domicilio
           type: object
         direction:
           default: outbound
@@ -10959,13 +11075,25 @@ components:
           nullable: true
           type: number
         conditions:
-          description: Rule conditions (weight/price/quantity)
+          description: Price tiers; the cheapest tier the cart meets prices the rate
           example:
           - type: flatRate
             shippingPrice: 39
             currency: DKK
           items:
             $ref: "#/components/schemas/listShippingRules_200_response_data_inner_conditions_inner"
+          type: array
+        availability:
+          description: "Conditions the cart must all meet for the rate to be offered,\
+            \ in addition to the weight and order value limits."
+          example:
+          - type: products
+            match: containsNone
+            skus:
+            - SOFA-*
+          items:
+            $ref: "#/components/schemas/listShippingRules_200_response_data_inner_availability_inner"
+          maxItems: 20
           type: array
         generateProformaInvoice:
           default: false
@@ -11055,6 +11183,7 @@ components:
       - autoPrintDocuments
       - autoPrintLabels
       - autoPrintTrigger
+      - availability
       - brandId
       - carrier
       - carrierId
@@ -11068,6 +11197,7 @@ components:
       - generatePackingList
       - generateProformaInvoice
       - id
+      - internalName
       - labelPrinterId
       - maxOrderValue
       - maxWeight
@@ -11089,6 +11219,7 @@ components:
         data:
         - id: rule_01HZX9K2QF
           name: Standard DK
+          internalName: GLS DK under 100
           description: Standard levering i Danmark
           translations:
             da:
@@ -11096,6 +11227,8 @@ components:
               description: Leveres inden for 1-2 hverdage
             de:
               name: Lieferung bis zur Haustür
+            es:
+              name: Entrega a domicilio
           direction: outbound
           carrierId: carr_01HZX9K2QF
           productId: PNL13
@@ -11118,6 +11251,11 @@ components:
           - type: flatRate
             shippingPrice: 39
             currency: DKK
+          availability:
+          - type: products
+            match: containsNone
+            skus:
+            - SOFA-*
           generateProformaInvoice: false
           generateCommercialInvoice: false
           generatePackingList: false
@@ -11172,8 +11310,10 @@ components:
           returnShippingRule:
             id: rule_01HZX9K2QF
             name: Retur DK
+            internalName: GLS retur DK
         - id: rule_01HZX9K2QF
           name: Standard DK
+          internalName: GLS DK under 100
           description: Standard levering i Danmark
           translations:
             da:
@@ -11181,6 +11321,8 @@ components:
               description: Leveres inden for 1-2 hverdage
             de:
               name: Lieferung bis zur Haustür
+            es:
+              name: Entrega a domicilio
           direction: outbound
           carrierId: carr_01HZX9K2QF
           productId: PNL13
@@ -11203,6 +11345,11 @@ components:
           - type: flatRate
             shippingPrice: 39
             currency: DKK
+          availability:
+          - type: products
+            match: containsNone
+            skus:
+            - SOFA-*
           generateProformaInvoice: false
           generateCommercialInvoice: false
           generatePackingList: false
@@ -11257,6 +11404,7 @@ components:
           returnShippingRule:
             id: rule_01HZX9K2QF
             name: Retur DK
+            internalName: GLS retur DK
         total: 137
         page: 1
         limit: 20
@@ -11544,12 +11692,107 @@ components:
       - $ref: "#/components/schemas/createShippingRule_request_conditions_inner_oneOf_2"
       - $ref: "#/components/schemas/createShippingRule_request_conditions_inner_oneOf_3"
       - $ref: "#/components/schemas/createShippingRule_request_conditions_inner_oneOf_4"
+    createShippingRule_request_availability_inner_oneOf:
+      properties:
+        type:
+          description: Availability condition type
+          enum:
+          - products
+          example: products
+          type: string
+        match:
+          description: "`containsAny`: at least one cart item matches a listed SKU.\
+            \ `containsAll`: every listed SKU is in the cart. `containsNone`: no cart\
+            \ item matches a listed SKU. `containsOnly`: every cart item matches a\
+            \ listed SKU."
+          enum:
+          - containsAny
+          - containsAll
+          - containsNone
+          - containsOnly
+          example: containsNone
+          type: string
+        skus:
+          description: The SKUs the condition looks for
+          example:
+          - SOFA-*
+          - TABLE-140
+          items:
+            description: "A SKU, or a SKU prefix ending in `*`. Case-insensitive."
+            example: SOFA-*
+            maxLength: 100
+            minLength: 1
+            type: string
+          maxItems: 500
+          minItems: 1
+          type: array
+      required:
+      - match
+      - skus
+      - type
+      type: object
+    createShippingRule_request_availability_inner_oneOf_1:
+      properties:
+        type:
+          description: Availability condition type
+          enum:
+          - dimensions
+          example: dimensions
+          type: string
+        match:
+          description: "`allItemsFit`: every cart item fits within the size, in any\
+            \ orientation. `anyItemExceeds`: at least one item does not. Items without\
+            \ dimensions count as fitting."
+          enum:
+          - allItemsFit
+          - anyItemExceeds
+          example: allItemsFit
+          type: string
+        lengthCm:
+          description: Length in cm
+          example: 100
+          exclusiveMinimum: true
+          maximum: 10000
+          minimum: 0
+          type: number
+        widthCm:
+          description: Width in cm
+          example: 50
+          exclusiveMinimum: true
+          maximum: 10000
+          minimum: 0
+          type: number
+        heightCm:
+          description: Height in cm
+          example: 50
+          exclusiveMinimum: true
+          maximum: 10000
+          minimum: 0
+          type: number
+      required:
+      - heightCm
+      - lengthCm
+      - match
+      - type
+      - widthCm
+      type: object
+    createShippingRule_request_availability_inner:
+      oneOf:
+      - $ref: "#/components/schemas/createShippingRule_request_availability_inner_oneOf"
+      - $ref: "#/components/schemas/createShippingRule_request_availability_inner_oneOf_1"
     createShippingRule_request:
       properties:
         name:
           description: Shipping rule name
           example: Standard DK
           minLength: 1
+          type: string
+        internalName:
+          description: "Your own label for the rule in lists and pickers; blank clears\
+            \ it. Checkout shows `name`, never this."
+          example: GLS DK under 100
+          maxLength: 120
+          nullable: true
           type: string
         description:
           description: Optional description
@@ -11566,6 +11809,8 @@ components:
               description: Leveres inden for 1-2 hverdage
             de:
               name: Lieferung bis zur Haustür
+            es:
+              name: Entrega a domicilio
           type: object
         direction:
           default: outbound
@@ -11651,13 +11896,25 @@ components:
           nullable: true
           type: number
         conditions:
-          description: Rule conditions (weight/price/quantity)
+          description: Price tiers; the cheapest tier the cart meets prices the rate
           example:
           - type: flatRate
             shippingPrice: 39
             currency: DKK
           items:
             $ref: "#/components/schemas/createShippingRule_request_conditions_inner"
+          type: array
+        availability:
+          description: "Conditions the cart must all meet for the rate to be offered,\
+            \ in addition to the weight and order value limits."
+          example:
+          - type: products
+            match: containsNone
+            skus:
+            - SOFA-*
+          items:
+            $ref: "#/components/schemas/createShippingRule_request_availability_inner"
+          maxItems: 20
           type: array
         generateProformaInvoice:
           default: false
@@ -11734,6 +11991,7 @@ components:
       example:
         id: rule_01HZX9K2QF
         name: Standard DK
+        internalName: GLS DK under 100
         description: Standard levering i Danmark
         translations:
           da:
@@ -11741,6 +11999,8 @@ components:
             description: Leveres inden for 1-2 hverdage
           de:
             name: Lieferung bis zur Haustür
+          es:
+            name: Entrega a domicilio
         direction: outbound
         carrierId: carr_01HZX9K2QF
         productId: PNL13
@@ -11763,6 +12023,11 @@ components:
         - type: flatRate
           shippingPrice: 39
           currency: DKK
+        availability:
+        - type: products
+          match: containsNone
+          skus:
+          - SOFA-*
         generateProformaInvoice: false
         generateCommercialInvoice: false
         generatePackingList: false
@@ -11787,6 +12052,12 @@ components:
           example: Standard DK
           minLength: 1
           type: string
+        internalName:
+          description: "Your own label for the rule in lists and pickers. Checkout\
+            \ shows `name`, never this."
+          example: GLS DK under 100
+          nullable: true
+          type: string
         description:
           description: Optional description
           example: Standard levering i Danmark
@@ -11796,13 +12067,16 @@ components:
           additionalProperties:
             $ref: "#/components/schemas/listShippingRules_200_response_data_inner_translations_value"
           default: {}
-          description: Checkout name and description per language
+          description: "Checkout name and description per language, keyed by ISO 639-1\
+            \ language code"
           example:
             da:
               name: Levering til døren
               description: Leveres inden for 1-2 hverdage
             de:
               name: Lieferung bis zur Haustür
+            es:
+              name: Entrega a domicilio
           type: object
         direction:
           default: outbound
@@ -11891,13 +12165,25 @@ components:
           nullable: true
           type: number
         conditions:
-          description: Rule conditions (weight/price/quantity)
+          description: Price tiers; the cheapest tier the cart meets prices the rate
           example:
           - type: flatRate
             shippingPrice: 39
             currency: DKK
           items:
             $ref: "#/components/schemas/listShippingRules_200_response_data_inner_conditions_inner"
+          type: array
+        availability:
+          description: "Conditions the cart must all meet for the rate to be offered,\
+            \ in addition to the weight and order value limits."
+          example:
+          - type: products
+            match: containsNone
+            skus:
+            - SOFA-*
+          items:
+            $ref: "#/components/schemas/listShippingRules_200_response_data_inner_availability_inner"
+          maxItems: 20
           type: array
         generateProformaInvoice:
           default: false
@@ -11976,6 +12262,7 @@ components:
       - autoPrintDocuments
       - autoPrintLabels
       - autoPrintTrigger
+      - availability
       - brandId
       - carrierId
       - conditions
@@ -11988,6 +12275,7 @@ components:
       - generatePackingList
       - generateProformaInvoice
       - id
+      - internalName
       - labelPrinterId
       - maxOrderValue
       - maxWeight
@@ -12022,6 +12310,13 @@ components:
           example: Standard DK
           minLength: 1
           type: string
+        internalName:
+          description: "Your own label for the rule in lists and pickers; blank clears\
+            \ it. Checkout shows `name`, never this."
+          example: GLS DK under 100
+          maxLength: 120
+          nullable: true
+          type: string
         description:
           description: Optional description
           example: Standard levering i Danmark
@@ -12037,6 +12332,8 @@ components:
               description: Leveres inden for 1-2 hverdage
             de:
               name: Lieferung bis zur Haustür
+            es:
+              name: Entrega a domicilio
           type: object
         direction:
           description: Whether this rule is for outbound or inbound (return) shipments
@@ -12118,13 +12415,25 @@ components:
           nullable: true
           type: number
         conditions:
-          description: Rule conditions (weight/price/quantity)
+          description: Price tiers; the cheapest tier the cart meets prices the rate
           example:
           - type: flatRate
             shippingPrice: 39
             currency: DKK
           items:
             $ref: "#/components/schemas/createShippingRule_request_conditions_inner"
+          type: array
+        availability:
+          description: "Conditions the cart must all meet for the rate to be offered,\
+            \ in addition to the weight and order value limits."
+          example:
+          - type: products
+            match: containsNone
+            skus:
+            - SOFA-*
+          items:
+            $ref: "#/components/schemas/createShippingRule_request_availability_inner"
+          maxItems: 20
           type: array
         generateProformaInvoice:
           description: Generate proforma invoice for shipments
@@ -12249,6 +12558,21 @@ components:
           example: var_01HZX9K2QF
           nullable: true
           type: string
+        lengthCm:
+          description: Per-unit length in centimetres. 0 means unknown.
+          example: 40
+          minimum: 0
+          type: number
+        widthCm:
+          description: Per-unit width in centimetres. 0 means unknown.
+          example: 30
+          minimum: 0
+          type: number
+        heightCm:
+          description: Per-unit height in centimetres. 0 means unknown.
+          example: 10
+          minimum: 0
+          type: number
       required:
       - grams
       - name
@@ -12574,6 +12898,81 @@ components:
       - updatedAt
       - zipcode
       type: object
+    listShipments_200_response_data_inner_origin:
+      additionalProperties: false
+      description: "The sender's city and country, or null when the shipment has no\
+        \ sender."
+      example:
+        city: København
+        countryCode: DK
+      nullable: true
+      properties:
+        city:
+          description: City name.
+          example: København
+          nullable: true
+          type: string
+        countryCode:
+          description: ISO 3166-1 alpha-2 country code.
+          example: DK
+          nullable: true
+          type: string
+      required:
+      - city
+      - countryCode
+      type: object
+    listShipments_200_response_data_inner_destination:
+      additionalProperties: false
+      description: "The receiver's city and country, or null when the shipment has\
+        \ no receiver."
+      example:
+        city: København
+        countryCode: DK
+      nullable: true
+      properties:
+        city:
+          description: City name.
+          example: København
+          nullable: true
+          type: string
+        countryCode:
+          description: ISO 3166-1 alpha-2 country code.
+          example: DK
+          nullable: true
+          type: string
+      required:
+      - city
+      - countryCode
+      type: object
+    listShipments_200_response_data_inner_shippingRule:
+      additionalProperties: false
+      description: "The shipping rule the shipment is sent with: its own, else its\
+        \ order's. Null when it has none, or when the rule belongs to a brand other\
+        \ than the one you are viewing."
+      example:
+        id: rule_3c4d5e6f
+        name: Domestic standard
+        internalName: GLS DK under 100
+      nullable: true
+      properties:
+        id:
+          description: Unique shipping rule identifier.
+          example: rule_3c4d5e6f
+          type: string
+        name:
+          description: Display name of the shipping rule.
+          example: Domestic standard
+          type: string
+        internalName:
+          description: "The rule's internal name, shown to your team instead of its\
+            \ checkout name."
+          example: GLS DK under 100
+          nullable: true
+          type: string
+      required:
+      - id
+      - name
+      type: object
     listShipments_200_response_data_inner:
       additionalProperties: false
       example:
@@ -12588,6 +12987,7 @@ components:
           additionalParameters:
             notificationEmail: anna@example.dk
         status: pending
+        trackingStatus: in_transit
         brandId: brnd_8f3kd92ld0
         address:
           id: addr_01HZX9K2QF
@@ -12610,6 +13010,16 @@ components:
           brandId: brnd_8f3kd92ld0
           createdAt: 2026-06-22T09:00:00.000Z
           updatedAt: 2026-06-22T09:00:00.000Z
+        origin:
+          city: København
+          countryCode: DK
+        destination:
+          city: København
+          countryCode: DK
+        shippingRule:
+          id: rule_3c4d5e6f
+          name: Domestic standard
+          internalName: GLS DK under 100
         createdAt: 2026-06-22T14:30:00.000Z
         updatedAt: 2026-06-22T14:30:00.000Z
       properties:
@@ -12643,6 +13053,21 @@ components:
           - on_hold
           example: pending
           type: string
+        trackingStatus:
+          description: The latest tracking status the carrier reported. Left out until
+            the carrier reports one.
+          enum:
+          - created
+          - awaiting_pickup
+          - picked_up
+          - in_transit
+          - out_for_delivery
+          - ready_for_pickup
+          - delivered
+          - returned
+          - exception
+          example: in_transit
+          type: string
         brandId:
           description: "Brand this record belongs to, or null when it is organization-wide"
           example: brnd_8f3kd92ld0
@@ -12650,6 +13075,12 @@ components:
           type: string
         address:
           $ref: "#/components/schemas/listShipments_200_response_data_inner_address"
+        origin:
+          $ref: "#/components/schemas/listShipments_200_response_data_inner_origin"
+        destination:
+          $ref: "#/components/schemas/listShipments_200_response_data_inner_destination"
+        shippingRule:
+          $ref: "#/components/schemas/listShipments_200_response_data_inner_shippingRule"
         createdAt:
           description: Timestamp when the shipment was created.
           example: 2026-06-22T14:30:00.000Z
@@ -12662,8 +13093,11 @@ components:
       - brandId
       - carrierSettings
       - createdAt
+      - destination
       - id
+      - origin
       - reference
+      - shippingRule
       - status
       - type
       - updatedAt
@@ -12683,6 +13117,7 @@ components:
             additionalParameters:
               notificationEmail: anna@example.dk
           status: pending
+          trackingStatus: in_transit
           brandId: brnd_8f3kd92ld0
           address:
             id: addr_01HZX9K2QF
@@ -12705,6 +13140,16 @@ components:
             brandId: brnd_8f3kd92ld0
             createdAt: 2026-06-22T09:00:00.000Z
             updatedAt: 2026-06-22T09:00:00.000Z
+          origin:
+            city: København
+            countryCode: DK
+          destination:
+            city: København
+            countryCode: DK
+          shippingRule:
+            id: rule_3c4d5e6f
+            name: Domestic standard
+            internalName: GLS DK under 100
           createdAt: 2026-06-22T14:30:00.000Z
           updatedAt: 2026-06-22T14:30:00.000Z
         - id: shp_4d9e7a2f
@@ -12718,6 +13163,7 @@ components:
             additionalParameters:
               notificationEmail: anna@example.dk
           status: pending
+          trackingStatus: in_transit
           brandId: brnd_8f3kd92ld0
           address:
             id: addr_01HZX9K2QF
@@ -12740,6 +13186,16 @@ components:
             brandId: brnd_8f3kd92ld0
             createdAt: 2026-06-22T09:00:00.000Z
             updatedAt: 2026-06-22T09:00:00.000Z
+          origin:
+            city: København
+            countryCode: DK
+          destination:
+            city: København
+            countryCode: DK
+          shippingRule:
+            id: rule_3c4d5e6f
+            name: Domestic standard
+            internalName: GLS DK under 100
           createdAt: 2026-06-22T14:30:00.000Z
           updatedAt: 2026-06-22T14:30:00.000Z
         total: 137
@@ -13270,7 +13726,6 @@ components:
         name:
           description: Full name or company name of the party.
           example: Anna Jensen
-          minLength: 1
           type: string
         attention:
           description: Attention contact at the party.
@@ -13280,7 +13735,6 @@ components:
         address1:
           description: Primary street address line.
           example: Vesterbrogade 12
-          minLength: 1
           type: string
         address2:
           description: Secondary address line.
@@ -13290,18 +13744,14 @@ components:
         postalCode:
           description: Postal code of the party address.
           example: "1620"
-          minLength: 1
           type: string
         city:
           description: City of the party address.
           example: København V
-          minLength: 1
           type: string
         countryCode:
           description: ISO 3166-1 alpha-2 country code.
           example: DK
-          maxLength: 2
-          minLength: 2
           type: string
         email:
           description: Email address of the party.
@@ -13775,6 +14225,7 @@ components:
       example:
         id: rule_3c4d5e6f
         name: Domestic standard
+        internalName: GLS DK under 100
         carrierId: car_pn_001
         productId: prod_mypack_home
         services:
@@ -13795,6 +14246,12 @@ components:
         name:
           description: Display name of the shipping rule.
           example: Domestic standard
+          type: string
+        internalName:
+          description: "The rule's internal name, shown to your team instead of its\
+            \ checkout name."
+          example: GLS DK under 100
+          nullable: true
           type: string
         carrierId:
           description: Carrier applied by the rule.
@@ -14121,6 +14578,7 @@ components:
         shippingRule:
           id: rule_3c4d5e6f
           name: Domestic standard
+          internalName: GLS DK under 100
           carrierId: car_pn_001
           productId: prod_mypack_home
           services:
@@ -14184,7 +14642,9 @@ components:
           nullable: true
           type: string
         parties:
-          description: "Parties involved in the shipment (sender, receiver, etc.)."
+          description: "Parties involved in the shipment (sender, receiver, etc.).\
+            \ An address taken from an order can have blank fields; the shipment cannot\
+            \ be sent until they are filled in."
           items:
             $ref: "#/components/schemas/createShipment_201_response_parties_inner"
           type: array
@@ -14556,6 +15016,7 @@ components:
           - SHIPMENT_NOT_READY_TO_SHIP
           - SCAN_PRINTER_NOT_SET
           - SHIPMENT_SERVICE_POINT_REQUIRED
+          - SHIPMENT_ADDRESS_INCOMPLETE
           - SHIPMENT_SEND_NOT_ATTEMPTED
           - PARCEL_NOT_FOUND
           - PARCEL_INVALID_SPLIT
@@ -14833,6 +15294,7 @@ components:
           - SHIPMENT_NOT_READY_TO_SHIP
           - SCAN_PRINTER_NOT_SET
           - SHIPMENT_SERVICE_POINT_REQUIRED
+          - SHIPMENT_ADDRESS_INCOMPLETE
           - SHIPMENT_SEND_NOT_ATTEMPTED
           - PARCEL_NOT_FOUND
           - PARCEL_INVALID_SPLIT
@@ -15279,6 +15741,7 @@ components:
           shippingRule:
             id: rule_3c4d5e6f
             name: Domestic standard
+            internalName: GLS DK under 100
             carrierId: car_pn_001
             productId: prod_mypack_home
             services:
@@ -15493,6 +15956,7 @@ components:
           shippingRule:
             id: rule_3c4d5e6f
             name: Domestic standard
+            internalName: GLS DK under 100
             carrierId: car_pn_001
             productId: prod_mypack_home
             services:
@@ -15794,6 +16258,7 @@ components:
           shippingRule:
             id: rule_3c4d5e6f
             name: Domestic standard
+            internalName: GLS DK under 100
             carrierId: car_pn_001
             productId: prod_mypack_home
             services:
@@ -16008,6 +16473,7 @@ components:
           shippingRule:
             id: rule_3c4d5e6f
             name: Domestic standard
+            internalName: GLS DK under 100
             carrierId: car_pn_001
             productId: prod_mypack_home
             services:
@@ -16221,6 +16687,7 @@ components:
           shippingRule:
             id: rule_3c4d5e6f
             name: Domestic standard
+            internalName: GLS DK under 100
             carrierId: car_pn_001
             productId: prod_mypack_home
             services:
@@ -16476,6 +16943,7 @@ components:
           shippingRule:
             id: rule_3c4d5e6f
             name: Domestic standard
+            internalName: GLS DK under 100
             carrierId: car_pn_001
             productId: prod_mypack_home
             services:
@@ -16641,6 +17109,57 @@ components:
       - trackingNumber
       - trackingUrl
       type: object
+    listOrders_200_response_data_inner_destination:
+      additionalProperties: false
+      description: "The city and country the order ships to, or null when the order\
+        \ has no address."
+      example:
+        city: København
+        countryCode: DK
+      nullable: true
+      properties:
+        city:
+          description: City name.
+          example: København
+          nullable: true
+          type: string
+        countryCode:
+          description: ISO 3166-1 alpha-2 country code.
+          example: DK
+          nullable: true
+          type: string
+      required:
+      - city
+      - countryCode
+      type: object
+    listOrders_200_response_data_inner_shippingRule:
+      additionalProperties: false
+      description: "The shipping rule selected for the order. Null when it has none,\
+        \ or when the rule belongs to a brand other than the one you are viewing."
+      example:
+        id: rule_3c4d5e6f
+        name: Domestic standard
+        internalName: GLS DK under 100
+      nullable: true
+      properties:
+        id:
+          description: Unique shipping rule identifier.
+          example: rule_3c4d5e6f
+          type: string
+        name:
+          description: Display name of the shipping rule.
+          example: Domestic standard
+          type: string
+        internalName:
+          description: "The rule's internal name, shown to your team instead of its\
+            \ checkout name."
+          example: GLS DK under 100
+          nullable: true
+          type: string
+      required:
+      - id
+      - name
+      type: object
     listOrders_200_response_data_inner_orderChannel:
       additionalProperties: false
       description: Summary of the order's source channel.
@@ -16683,7 +17202,15 @@ components:
         subtotalAmount: 998
         totalAmount: 1047
         currency: DKK
+        destination:
+          city: København
+          countryCode: DK
+        shippingRule:
+          id: rule_3c4d5e6f
+          name: Domestic standard
+          internalName: GLS DK under 100
         shipmentCount: 1
+        trackingStatus: in_transit
         orderChannel:
           id: clz9k2f0a0001abcd1234efgh
           name: Anna's Shopify Store
@@ -16740,12 +17267,33 @@ components:
           example: DKK
           nullable: true
           type: string
+        destination:
+          $ref: "#/components/schemas/listOrders_200_response_data_inner_destination"
+        shippingRule:
+          $ref: "#/components/schemas/listOrders_200_response_data_inner_shippingRule"
         shipmentCount:
           description: Number of shipments created for the order.
           example: 1
           maximum: 9007199254740991
           minimum: 0
           type: integer
+        trackingStatus:
+          description: "Where the order's parcels are, from the tracking of its outbound\
+            \ shipments. With several shipments, an exception or a return shows first,\
+            \ then the shipment furthest behind. Left out while part of the order\
+            \ is not sent yet or has no tracking status."
+          enum:
+          - created
+          - awaiting_pickup
+          - picked_up
+          - in_transit
+          - out_for_delivery
+          - ready_for_pickup
+          - delivered
+          - returned
+          - exception
+          example: in_transit
+          type: string
         orderChannel:
           $ref: "#/components/schemas/listOrders_200_response_data_inner_orderChannel"
         createdAt:
@@ -16759,10 +17307,12 @@ components:
       required:
       - brandId
       - createdAt
+      - destination
       - id
       - orderChannel
       - orderNumber
       - shipmentCount
+      - shippingRule
       - status
       - updatedAt
       type: object
@@ -16779,7 +17329,15 @@ components:
           subtotalAmount: 998
           totalAmount: 1047
           currency: DKK
+          destination:
+            city: København
+            countryCode: DK
+          shippingRule:
+            id: rule_3c4d5e6f
+            name: Domestic standard
+            internalName: GLS DK under 100
           shipmentCount: 1
+          trackingStatus: in_transit
           orderChannel:
             id: clz9k2f0a0001abcd1234efgh
             name: Anna's Shopify Store
@@ -16795,7 +17353,15 @@ components:
           subtotalAmount: 998
           totalAmount: 1047
           currency: DKK
+          destination:
+            city: København
+            countryCode: DK
+          shippingRule:
+            id: rule_3c4d5e6f
+            name: Domestic standard
+            internalName: GLS DK under 100
           shipmentCount: 1
+          trackingStatus: in_transit
           orderChannel:
             id: clz9k2f0a0001abcd1234efgh
             name: Anna's Shopify Store
@@ -17675,6 +18241,7 @@ components:
       example:
         id: rule_3c4d5e6f
         name: Domestic standard
+        internalName: GLS DK under 100
         carrierId: car_pn_001
         productId: prod_mypack_home
         services:
@@ -17695,6 +18262,12 @@ components:
         name:
           description: Display name of the shipping rule.
           example: Domestic standard
+          type: string
+        internalName:
+          description: "The rule's internal name, shown to your team instead of its\
+            \ checkout name."
+          example: GLS DK under 100
+          nullable: true
           type: string
         carrierId:
           description: Carrier applied by the rule.
@@ -18069,6 +18642,7 @@ components:
         shippingRule:
           id: rule_3c4d5e6f
           name: Domestic standard
+          internalName: GLS DK under 100
           carrierId: car_pn_001
           productId: prod_mypack_home
           services:

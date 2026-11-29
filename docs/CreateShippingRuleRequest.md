@@ -8,6 +8,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**name** | **String** | Shipping rule name |  |
+|**internalName** | **String** | Your own label for the rule in lists and pickers; blank clears it. Checkout shows &#x60;name&#x60;, never this. |  [optional] |
 |**description** | **String** | Optional description |  [optional] |
 |**translations** | [**Map&lt;String, CreateShippingRuleRequestTranslationsValue&gt;**](CreateShippingRuleRequestTranslationsValue.md) | Checkout name and description per language; a blank field falls back to the rule&#39;s own text |  [optional] |
 |**direction** | [**DirectionEnum**](#DirectionEnum) | Whether this rule is for outbound or inbound (return) shipments |  [optional] |
@@ -23,7 +24,8 @@
 |**maxWeight** | **BigDecimal** | Maximum allowed weight in kg |  [optional] |
 |**minOrderValue** | **BigDecimal** | Minimum required order value in currency units |  [optional] |
 |**maxOrderValue** | **BigDecimal** | Maximum allowed order value in currency units |  [optional] |
-|**conditions** | [**List&lt;CreateShippingRuleRequestConditionsInner&gt;**](CreateShippingRuleRequestConditionsInner.md) | Rule conditions (weight/price/quantity) |  |
+|**conditions** | [**List&lt;CreateShippingRuleRequestConditionsInner&gt;**](CreateShippingRuleRequestConditionsInner.md) | Price tiers; the cheapest tier the cart meets prices the rate |  |
+|**availability** | [**List&lt;CreateShippingRuleRequestAvailabilityInner&gt;**](CreateShippingRuleRequestAvailabilityInner.md) | Conditions the cart must all meet for the rate to be offered, in addition to the weight and order value limits. |  [optional] |
 |**generateProformaInvoice** | **Boolean** | Generate proforma invoice for shipments |  [optional] |
 |**generateCommercialInvoice** | **Boolean** | Generate commercial invoice for international shipments |  [optional] |
 |**generatePackingList** | **Boolean** | Generate a packing slip with parcel and item details |  [optional] |

@@ -915,7 +915,7 @@ public class RulesApi {
    * @param brandId Filter by brand. Pass a brand ID, or \&quot;none\&quot; for records not assigned to any brand. (optional)
    * @param brandScope How the brand context narrows this list: \&quot;own\&quot; returns only rows assigned to the current brand (requires a brand session, a brand-bound token, or the X-Zippendo-Brand header), \&quot;shared\&quot; returns only unassigned organization-wide rows, \&quot;both\&quot; (default) returns both. The X-Zippendo-Brand-Scope header supplies a default when the parameter is omitted. For strictly brand-owned records (orders, shipments), a brand-scoped request combined with \&quot;shared\&quot; returns no rows, since those records are never visible organization-wide from within a brand context. (optional)
    * @param carrierId Filter by carrier. (optional)
-   * @param search Search by rule name. (optional)
+   * @param search Search by rule name or internal name. (optional)
    * @return ListShippingRules200Response
    * @throws ApiException if fails to make API call
    */
@@ -932,7 +932,7 @@ public class RulesApi {
    * @param brandId Filter by brand. Pass a brand ID, or \&quot;none\&quot; for records not assigned to any brand. (optional)
    * @param brandScope How the brand context narrows this list: \&quot;own\&quot; returns only rows assigned to the current brand (requires a brand session, a brand-bound token, or the X-Zippendo-Brand header), \&quot;shared\&quot; returns only unassigned organization-wide rows, \&quot;both\&quot; (default) returns both. The X-Zippendo-Brand-Scope header supplies a default when the parameter is omitted. For strictly brand-owned records (orders, shipments), a brand-scoped request combined with \&quot;shared\&quot; returns no rows, since those records are never visible organization-wide from within a brand context. (optional)
    * @param carrierId Filter by carrier. (optional)
-   * @param search Search by rule name. (optional)
+   * @param search Search by rule name or internal name. (optional)
    * @param headers Optional headers to include in the request
    * @return ListShippingRules200Response
    * @throws ApiException if fails to make API call
@@ -951,7 +951,7 @@ public class RulesApi {
    * @param brandId Filter by brand. Pass a brand ID, or \&quot;none\&quot; for records not assigned to any brand. (optional)
    * @param brandScope How the brand context narrows this list: \&quot;own\&quot; returns only rows assigned to the current brand (requires a brand session, a brand-bound token, or the X-Zippendo-Brand header), \&quot;shared\&quot; returns only unassigned organization-wide rows, \&quot;both\&quot; (default) returns both. The X-Zippendo-Brand-Scope header supplies a default when the parameter is omitted. For strictly brand-owned records (orders, shipments), a brand-scoped request combined with \&quot;shared\&quot; returns no rows, since those records are never visible organization-wide from within a brand context. (optional)
    * @param carrierId Filter by carrier. (optional)
-   * @param search Search by rule name. (optional)
+   * @param search Search by rule name or internal name. (optional)
    * @return ApiResponse&lt;ListShippingRules200Response&gt;
    * @throws ApiException if fails to make API call
    */
@@ -968,7 +968,7 @@ public class RulesApi {
    * @param brandId Filter by brand. Pass a brand ID, or \&quot;none\&quot; for records not assigned to any brand. (optional)
    * @param brandScope How the brand context narrows this list: \&quot;own\&quot; returns only rows assigned to the current brand (requires a brand session, a brand-bound token, or the X-Zippendo-Brand header), \&quot;shared\&quot; returns only unassigned organization-wide rows, \&quot;both\&quot; (default) returns both. The X-Zippendo-Brand-Scope header supplies a default when the parameter is omitted. For strictly brand-owned records (orders, shipments), a brand-scoped request combined with \&quot;shared\&quot; returns no rows, since those records are never visible organization-wide from within a brand context. (optional)
    * @param carrierId Filter by carrier. (optional)
-   * @param search Search by rule name. (optional)
+   * @param search Search by rule name or internal name. (optional)
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;ListShippingRules200Response&gt;
    * @throws ApiException if fails to make API call
@@ -1088,7 +1088,7 @@ public class RulesApi {
     @javax.annotation.Nullable
     private String carrierId; // Filter by carrier. (optional)
     @javax.annotation.Nullable
-    private String search; // Search by rule name. (optional)
+    private String search; // Search by rule name or internal name. (optional)
 
     private APIListShippingRulesRequest(Builder builder) {
       this.orgId = builder.orgId;

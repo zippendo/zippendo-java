@@ -26,6 +26,9 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.zippendo.sdk.model.ListShipments200ResponseDataInnerAddress;
 import com.zippendo.sdk.model.ListShipments200ResponseDataInnerCarrierSettings;
+import com.zippendo.sdk.model.ListShipments200ResponseDataInnerDestination;
+import com.zippendo.sdk.model.ListShipments200ResponseDataInnerOrigin;
+import com.zippendo.sdk.model.ListShipments200ResponseDataInnerShippingRule;
 import java.util.Arrays;
 import org.openapitools.jackson.nullable.JsonNullable;
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -44,8 +47,12 @@ import com.zippendo.sdk.ApiClient;
   ListShipments200ResponseDataInner.JSON_PROPERTY_TYPE,
   ListShipments200ResponseDataInner.JSON_PROPERTY_CARRIER_SETTINGS,
   ListShipments200ResponseDataInner.JSON_PROPERTY_STATUS,
+  ListShipments200ResponseDataInner.JSON_PROPERTY_TRACKING_STATUS,
   ListShipments200ResponseDataInner.JSON_PROPERTY_BRAND_ID,
   ListShipments200ResponseDataInner.JSON_PROPERTY_ADDRESS,
+  ListShipments200ResponseDataInner.JSON_PROPERTY_ORIGIN,
+  ListShipments200ResponseDataInner.JSON_PROPERTY_DESTINATION,
+  ListShipments200ResponseDataInner.JSON_PROPERTY_SHIPPING_RULE,
   ListShipments200ResponseDataInner.JSON_PROPERTY_CREATED_AT,
   ListShipments200ResponseDataInner.JSON_PROPERTY_UPDATED_AT
 })
@@ -153,12 +160,77 @@ public class ListShipments200ResponseDataInner {
   @javax.annotation.Nonnull
   private StatusEnum status;
 
+  /**
+   * The latest tracking status the carrier reported. Left out until the carrier reports one.
+   */
+  public enum TrackingStatusEnum {
+    CREATED(String.valueOf("created")),
+    
+    AWAITING_PICKUP(String.valueOf("awaiting_pickup")),
+    
+    PICKED_UP(String.valueOf("picked_up")),
+    
+    IN_TRANSIT(String.valueOf("in_transit")),
+    
+    OUT_FOR_DELIVERY(String.valueOf("out_for_delivery")),
+    
+    READY_FOR_PICKUP(String.valueOf("ready_for_pickup")),
+    
+    DELIVERED(String.valueOf("delivered")),
+    
+    RETURNED(String.valueOf("returned")),
+    
+    EXCEPTION(String.valueOf("exception"));
+
+    private String value;
+
+    TrackingStatusEnum(String value) {
+      this.value = value;
+    }
+
+    @JsonValue
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    @JsonCreator
+    public static TrackingStatusEnum fromValue(String value) {
+      for (TrackingStatusEnum b : TrackingStatusEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+  }
+
+  public static final String JSON_PROPERTY_TRACKING_STATUS = "trackingStatus";
+  @javax.annotation.Nullable
+  private TrackingStatusEnum trackingStatus;
+
   public static final String JSON_PROPERTY_BRAND_ID = "brandId";
   @javax.annotation.Nullable
   private String brandId;
 
   public static final String JSON_PROPERTY_ADDRESS = "address";
   private JsonNullable<ListShipments200ResponseDataInnerAddress> address = JsonNullable.<ListShipments200ResponseDataInnerAddress>undefined();
+
+  public static final String JSON_PROPERTY_ORIGIN = "origin";
+  @javax.annotation.Nullable
+  private ListShipments200ResponseDataInnerOrigin origin;
+
+  public static final String JSON_PROPERTY_DESTINATION = "destination";
+  @javax.annotation.Nullable
+  private ListShipments200ResponseDataInnerDestination destination;
+
+  public static final String JSON_PROPERTY_SHIPPING_RULE = "shippingRule";
+  @javax.annotation.Nullable
+  private ListShipments200ResponseDataInnerShippingRule shippingRule;
 
   public static final String JSON_PROPERTY_CREATED_AT = "createdAt";
   @javax.annotation.Nonnull
@@ -291,6 +363,30 @@ public class ListShipments200ResponseDataInner {
   }
 
 
+  public ListShipments200ResponseDataInner trackingStatus(@javax.annotation.Nullable TrackingStatusEnum trackingStatus) {
+    this.trackingStatus = trackingStatus;
+    return this;
+  }
+
+  /**
+   * The latest tracking status the carrier reported. Left out until the carrier reports one.
+   * @return trackingStatus
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_TRACKING_STATUS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public TrackingStatusEnum getTrackingStatus() {
+    return trackingStatus;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_TRACKING_STATUS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setTrackingStatus(@javax.annotation.Nullable TrackingStatusEnum trackingStatus) {
+    this.trackingStatus = trackingStatus;
+  }
+
+
   public ListShipments200ResponseDataInner brandId(@javax.annotation.Nullable String brandId) {
     this.brandId = brandId;
     return this;
@@ -344,6 +440,78 @@ public class ListShipments200ResponseDataInner {
 
   public void setAddress(@javax.annotation.Nullable ListShipments200ResponseDataInnerAddress address) {
     this.address = JsonNullable.<ListShipments200ResponseDataInnerAddress>of(address);
+  }
+
+
+  public ListShipments200ResponseDataInner origin(@javax.annotation.Nullable ListShipments200ResponseDataInnerOrigin origin) {
+    this.origin = origin;
+    return this;
+  }
+
+  /**
+   * Get origin
+   * @return origin
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_ORIGIN, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public ListShipments200ResponseDataInnerOrigin getOrigin() {
+    return origin;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_ORIGIN, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setOrigin(@javax.annotation.Nullable ListShipments200ResponseDataInnerOrigin origin) {
+    this.origin = origin;
+  }
+
+
+  public ListShipments200ResponseDataInner destination(@javax.annotation.Nullable ListShipments200ResponseDataInnerDestination destination) {
+    this.destination = destination;
+    return this;
+  }
+
+  /**
+   * Get destination
+   * @return destination
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_DESTINATION, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public ListShipments200ResponseDataInnerDestination getDestination() {
+    return destination;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_DESTINATION, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setDestination(@javax.annotation.Nullable ListShipments200ResponseDataInnerDestination destination) {
+    this.destination = destination;
+  }
+
+
+  public ListShipments200ResponseDataInner shippingRule(@javax.annotation.Nullable ListShipments200ResponseDataInnerShippingRule shippingRule) {
+    this.shippingRule = shippingRule;
+    return this;
+  }
+
+  /**
+   * Get shippingRule
+   * @return shippingRule
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SHIPPING_RULE, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public ListShipments200ResponseDataInnerShippingRule getShippingRule() {
+    return shippingRule;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SHIPPING_RULE, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setShippingRule(@javax.annotation.Nullable ListShipments200ResponseDataInnerShippingRule shippingRule) {
+    this.shippingRule = shippingRule;
   }
 
 
@@ -412,8 +580,12 @@ public class ListShipments200ResponseDataInner {
         Objects.equals(this.type, listShipments200ResponseDataInner.type) &&
         Objects.equals(this.carrierSettings, listShipments200ResponseDataInner.carrierSettings) &&
         Objects.equals(this.status, listShipments200ResponseDataInner.status) &&
+        Objects.equals(this.trackingStatus, listShipments200ResponseDataInner.trackingStatus) &&
         Objects.equals(this.brandId, listShipments200ResponseDataInner.brandId) &&
         equalsNullable(this.address, listShipments200ResponseDataInner.address) &&
+        Objects.equals(this.origin, listShipments200ResponseDataInner.origin) &&
+        Objects.equals(this.destination, listShipments200ResponseDataInner.destination) &&
+        Objects.equals(this.shippingRule, listShipments200ResponseDataInner.shippingRule) &&
         Objects.equals(this.createdAt, listShipments200ResponseDataInner.createdAt) &&
         Objects.equals(this.updatedAt, listShipments200ResponseDataInner.updatedAt);
   }
@@ -424,7 +596,7 @@ public class ListShipments200ResponseDataInner {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, reference, type, carrierSettings, status, brandId, hashCodeNullable(address), createdAt, updatedAt);
+    return Objects.hash(id, reference, type, carrierSettings, status, trackingStatus, brandId, hashCodeNullable(address), origin, destination, shippingRule, createdAt, updatedAt);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -443,8 +615,12 @@ public class ListShipments200ResponseDataInner {
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    carrierSettings: ").append(toIndentedString(carrierSettings)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    trackingStatus: ").append(toIndentedString(trackingStatus)).append("\n");
     sb.append("    brandId: ").append(toIndentedString(brandId)).append("\n");
     sb.append("    address: ").append(toIndentedString(address)).append("\n");
+    sb.append("    origin: ").append(toIndentedString(origin)).append("\n");
+    sb.append("    destination: ").append(toIndentedString(destination)).append("\n");
+    sb.append("    shippingRule: ").append(toIndentedString(shippingRule)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("}");
@@ -516,6 +692,11 @@ public class ListShipments200ResponseDataInner {
       joiner.add(String.format(java.util.Locale.ROOT, "%sstatus%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getStatus()))));
     }
 
+    // add `trackingStatus` to the URL query string
+    if (getTrackingStatus() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%strackingStatus%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getTrackingStatus()))));
+    }
+
     // add `brandId` to the URL query string
     if (getBrandId() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%sbrandId%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getBrandId()))));
@@ -524,6 +705,21 @@ public class ListShipments200ResponseDataInner {
     // add `address` to the URL query string
     if (getAddress() != null) {
       joiner.add(getAddress().toUrlQueryString(prefix + "address" + suffix));
+    }
+
+    // add `origin` to the URL query string
+    if (getOrigin() != null) {
+      joiner.add(getOrigin().toUrlQueryString(prefix + "origin" + suffix));
+    }
+
+    // add `destination` to the URL query string
+    if (getDestination() != null) {
+      joiner.add(getDestination().toUrlQueryString(prefix + "destination" + suffix));
+    }
+
+    // add `shippingRule` to the URL query string
+    if (getShippingRule() != null) {
+      joiner.add(getShippingRule().toUrlQueryString(prefix + "shippingRule" + suffix));
     }
 
     // add `createdAt` to the URL query string

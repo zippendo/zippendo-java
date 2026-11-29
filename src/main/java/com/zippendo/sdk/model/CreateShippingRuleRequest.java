@@ -25,6 +25,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.zippendo.sdk.model.CreateShippingRuleRequestAdditionalParametersValue;
+import com.zippendo.sdk.model.CreateShippingRuleRequestAvailabilityInner;
 import com.zippendo.sdk.model.CreateShippingRuleRequestConditionsInner;
 import com.zippendo.sdk.model.CreateShippingRuleRequestTranslationsValue;
 import java.math.BigDecimal;
@@ -46,6 +47,7 @@ import com.zippendo.sdk.ApiClient;
  */
 @JsonPropertyOrder({
   CreateShippingRuleRequest.JSON_PROPERTY_NAME,
+  CreateShippingRuleRequest.JSON_PROPERTY_INTERNAL_NAME,
   CreateShippingRuleRequest.JSON_PROPERTY_DESCRIPTION,
   CreateShippingRuleRequest.JSON_PROPERTY_TRANSLATIONS,
   CreateShippingRuleRequest.JSON_PROPERTY_DIRECTION,
@@ -62,6 +64,7 @@ import com.zippendo.sdk.ApiClient;
   CreateShippingRuleRequest.JSON_PROPERTY_MIN_ORDER_VALUE,
   CreateShippingRuleRequest.JSON_PROPERTY_MAX_ORDER_VALUE,
   CreateShippingRuleRequest.JSON_PROPERTY_CONDITIONS,
+  CreateShippingRuleRequest.JSON_PROPERTY_AVAILABILITY,
   CreateShippingRuleRequest.JSON_PROPERTY_GENERATE_PROFORMA_INVOICE,
   CreateShippingRuleRequest.JSON_PROPERTY_GENERATE_COMMERCIAL_INVOICE,
   CreateShippingRuleRequest.JSON_PROPERTY_GENERATE_PACKING_LIST,
@@ -79,6 +82,9 @@ public class CreateShippingRuleRequest {
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nonnull
   private String name;
+
+  public static final String JSON_PROPERTY_INTERNAL_NAME = "internalName";
+  private JsonNullable<String> internalName = JsonNullable.<String>undefined();
 
   public static final String JSON_PROPERTY_DESCRIPTION = "description";
   @javax.annotation.Nullable
@@ -174,6 +180,10 @@ public class CreateShippingRuleRequest {
   public static final String JSON_PROPERTY_CONDITIONS = "conditions";
   @javax.annotation.Nonnull
   private List<CreateShippingRuleRequestConditionsInner> conditions = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_AVAILABILITY = "availability";
+  @javax.annotation.Nullable
+  private List<CreateShippingRuleRequestAvailabilityInner> availability = new ArrayList<>();
 
   public static final String JSON_PROPERTY_GENERATE_PROFORMA_INVOICE = "generateProformaInvoice";
   @javax.annotation.Nullable
@@ -274,6 +284,38 @@ public class CreateShippingRuleRequest {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setName(@javax.annotation.Nonnull String name) {
     this.name = name;
+  }
+
+
+  public CreateShippingRuleRequest internalName(@javax.annotation.Nullable String internalName) {
+    this.internalName = JsonNullable.<String>of(internalName);
+    return this;
+  }
+
+  /**
+   * Your own label for the rule in lists and pickers; blank clears it. Checkout shows &#x60;name&#x60;, never this.
+   * @return internalName
+   */
+  @javax.annotation.Nullable
+  @JsonIgnore
+  public String getInternalName() {
+        return internalName.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_INTERNAL_NAME, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<String> getInternalName_JsonNullable() {
+    return internalName;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_INTERNAL_NAME)
+  public void setInternalName_JsonNullable(JsonNullable<String> internalName) {
+    this.internalName = internalName;
+  }
+
+  public void setInternalName(@javax.annotation.Nullable String internalName) {
+    this.internalName = JsonNullable.<String>of(internalName);
   }
 
 
@@ -719,7 +761,7 @@ public class CreateShippingRuleRequest {
   }
 
   /**
-   * Rule conditions (weight/price/quantity)
+   * Price tiers; the cheapest tier the cart meets prices the rate
    * @return conditions
    */
   @javax.annotation.Nonnull
@@ -734,6 +776,38 @@ public class CreateShippingRuleRequest {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setConditions(@javax.annotation.Nonnull List<CreateShippingRuleRequestConditionsInner> conditions) {
     this.conditions = conditions;
+  }
+
+
+  public CreateShippingRuleRequest availability(@javax.annotation.Nullable List<CreateShippingRuleRequestAvailabilityInner> availability) {
+    this.availability = availability;
+    return this;
+  }
+
+  public CreateShippingRuleRequest addAvailabilityItem(CreateShippingRuleRequestAvailabilityInner availabilityItem) {
+    if (this.availability == null) {
+      this.availability = new ArrayList<>();
+    }
+    this.availability.add(availabilityItem);
+    return this;
+  }
+
+  /**
+   * Conditions the cart must all meet for the rate to be offered, in addition to the weight and order value limits.
+   * @return availability
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_AVAILABILITY, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<CreateShippingRuleRequestAvailabilityInner> getAvailability() {
+    return availability;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_AVAILABILITY, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setAvailability(@javax.annotation.Nullable List<CreateShippingRuleRequestAvailabilityInner> availability) {
+    this.availability = availability;
   }
 
 
@@ -1046,6 +1120,7 @@ public class CreateShippingRuleRequest {
     }
     CreateShippingRuleRequest createShippingRuleRequest = (CreateShippingRuleRequest) o;
     return Objects.equals(this.name, createShippingRuleRequest.name) &&
+        equalsNullable(this.internalName, createShippingRuleRequest.internalName) &&
         Objects.equals(this.description, createShippingRuleRequest.description) &&
         Objects.equals(this.translations, createShippingRuleRequest.translations) &&
         Objects.equals(this.direction, createShippingRuleRequest.direction) &&
@@ -1062,6 +1137,7 @@ public class CreateShippingRuleRequest {
         equalsNullable(this.minOrderValue, createShippingRuleRequest.minOrderValue) &&
         equalsNullable(this.maxOrderValue, createShippingRuleRequest.maxOrderValue) &&
         Objects.equals(this.conditions, createShippingRuleRequest.conditions) &&
+        Objects.equals(this.availability, createShippingRuleRequest.availability) &&
         Objects.equals(this.generateProformaInvoice, createShippingRuleRequest.generateProformaInvoice) &&
         Objects.equals(this.generateCommercialInvoice, createShippingRuleRequest.generateCommercialInvoice) &&
         Objects.equals(this.generatePackingList, createShippingRuleRequest.generatePackingList) &&
@@ -1081,7 +1157,7 @@ public class CreateShippingRuleRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, description, translations, direction, carrierId, productId, services, additionalParameters, addressId, receivingCountries, emailNotification, phoneNotification, hashCodeNullable(minWeight), hashCodeNullable(maxWeight), hashCodeNullable(minOrderValue), hashCodeNullable(maxOrderValue), conditions, generateProformaInvoice, generateCommercialInvoice, generatePackingList, autoPrintLabels, autoPrintDocuments, autoPrintTrigger, hashCodeNullable(labelPrinterId), hashCodeNullable(documentPrinterId), hashCodeNullable(returnShippingRuleId), autoCreateReturnShipment, hashCodeNullable(brandId));
+    return Objects.hash(name, hashCodeNullable(internalName), description, translations, direction, carrierId, productId, services, additionalParameters, addressId, receivingCountries, emailNotification, phoneNotification, hashCodeNullable(minWeight), hashCodeNullable(maxWeight), hashCodeNullable(minOrderValue), hashCodeNullable(maxOrderValue), conditions, availability, generateProformaInvoice, generateCommercialInvoice, generatePackingList, autoPrintLabels, autoPrintDocuments, autoPrintTrigger, hashCodeNullable(labelPrinterId), hashCodeNullable(documentPrinterId), hashCodeNullable(returnShippingRuleId), autoCreateReturnShipment, hashCodeNullable(brandId));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1096,6 +1172,7 @@ public class CreateShippingRuleRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class CreateShippingRuleRequest {\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    internalName: ").append(toIndentedString(internalName)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    translations: ").append(toIndentedString(translations)).append("\n");
     sb.append("    direction: ").append(toIndentedString(direction)).append("\n");
@@ -1112,6 +1189,7 @@ public class CreateShippingRuleRequest {
     sb.append("    minOrderValue: ").append(toIndentedString(minOrderValue)).append("\n");
     sb.append("    maxOrderValue: ").append(toIndentedString(maxOrderValue)).append("\n");
     sb.append("    conditions: ").append(toIndentedString(conditions)).append("\n");
+    sb.append("    availability: ").append(toIndentedString(availability)).append("\n");
     sb.append("    generateProformaInvoice: ").append(toIndentedString(generateProformaInvoice)).append("\n");
     sb.append("    generateCommercialInvoice: ").append(toIndentedString(generateCommercialInvoice)).append("\n");
     sb.append("    generatePackingList: ").append(toIndentedString(generatePackingList)).append("\n");
@@ -1170,6 +1248,11 @@ public class CreateShippingRuleRequest {
     // add `name` to the URL query string
     if (getName() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%sname%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getName()))));
+    }
+
+    // add `internalName` to the URL query string
+    if (getInternalName() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sinternalName%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getInternalName()))));
     }
 
     // add `description` to the URL query string
@@ -1270,6 +1353,16 @@ public class CreateShippingRuleRequest {
       for (int i = 0; i < getConditions().size(); i++) {
         if (getConditions().get(i) != null) {
           joiner.add(getConditions().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sconditions%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
+        }
+      }
+    }
+
+    // add `availability` to the URL query string
+    if (getAvailability() != null) {
+      for (int i = 0; i < getAvailability().size(); i++) {
+        if (getAvailability().get(i) != null) {
+          joiner.add(getAvailability().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%savailability%s%s", prefix, suffix,
           "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }

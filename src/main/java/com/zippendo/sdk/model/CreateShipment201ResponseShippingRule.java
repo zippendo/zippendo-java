@@ -41,6 +41,7 @@ import com.zippendo.sdk.ApiClient;
 @JsonPropertyOrder({
   CreateShipment201ResponseShippingRule.JSON_PROPERTY_ID,
   CreateShipment201ResponseShippingRule.JSON_PROPERTY_NAME,
+  CreateShipment201ResponseShippingRule.JSON_PROPERTY_INTERNAL_NAME,
   CreateShipment201ResponseShippingRule.JSON_PROPERTY_CARRIER_ID,
   CreateShipment201ResponseShippingRule.JSON_PROPERTY_PRODUCT_ID,
   CreateShipment201ResponseShippingRule.JSON_PROPERTY_SERVICES,
@@ -61,6 +62,9 @@ public class CreateShipment201ResponseShippingRule {
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nonnull
   private String name;
+
+  public static final String JSON_PROPERTY_INTERNAL_NAME = "internalName";
+  private JsonNullable<String> internalName = JsonNullable.<String>undefined();
 
   public static final String JSON_PROPERTY_CARRIER_ID = "carrierId";
   @javax.annotation.Nonnull
@@ -147,6 +151,38 @@ public class CreateShipment201ResponseShippingRule {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setName(@javax.annotation.Nonnull String name) {
     this.name = name;
+  }
+
+
+  public CreateShipment201ResponseShippingRule internalName(@javax.annotation.Nullable String internalName) {
+    this.internalName = JsonNullable.<String>of(internalName);
+    return this;
+  }
+
+  /**
+   * The rule&#39;s internal name, shown to your team instead of its checkout name.
+   * @return internalName
+   */
+  @javax.annotation.Nullable
+  @JsonIgnore
+  public String getInternalName() {
+        return internalName.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_INTERNAL_NAME, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<String> getInternalName_JsonNullable() {
+    return internalName;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_INTERNAL_NAME)
+  public void setInternalName_JsonNullable(JsonNullable<String> internalName) {
+    this.internalName = internalName;
+  }
+
+  public void setInternalName(@javax.annotation.Nullable String internalName) {
+    this.internalName = JsonNullable.<String>of(internalName);
   }
 
 
@@ -436,6 +472,7 @@ public class CreateShipment201ResponseShippingRule {
     CreateShipment201ResponseShippingRule createShipment201ResponseShippingRule = (CreateShipment201ResponseShippingRule) o;
     return Objects.equals(this.id, createShipment201ResponseShippingRule.id) &&
         Objects.equals(this.name, createShipment201ResponseShippingRule.name) &&
+        equalsNullable(this.internalName, createShipment201ResponseShippingRule.internalName) &&
         Objects.equals(this.carrierId, createShipment201ResponseShippingRule.carrierId) &&
         Objects.equals(this.productId, createShipment201ResponseShippingRule.productId) &&
         Objects.equals(this.services, createShipment201ResponseShippingRule.services) &&
@@ -454,7 +491,7 @@ public class CreateShipment201ResponseShippingRule {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, carrierId, productId, services, addressId, hashCodeNullable(returnShippingRuleId), autoCreateReturnShipment, autoPrintLabels, autoPrintDocuments, hashCodeNullable(labelPrinterId), hashCodeNullable(documentPrinterId));
+    return Objects.hash(id, name, hashCodeNullable(internalName), carrierId, productId, services, addressId, hashCodeNullable(returnShippingRuleId), autoCreateReturnShipment, autoPrintLabels, autoPrintDocuments, hashCodeNullable(labelPrinterId), hashCodeNullable(documentPrinterId));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -470,6 +507,7 @@ public class CreateShipment201ResponseShippingRule {
     sb.append("class CreateShipment201ResponseShippingRule {\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    internalName: ").append(toIndentedString(internalName)).append("\n");
     sb.append("    carrierId: ").append(toIndentedString(carrierId)).append("\n");
     sb.append("    productId: ").append(toIndentedString(productId)).append("\n");
     sb.append("    services: ").append(toIndentedString(services)).append("\n");
@@ -532,6 +570,11 @@ public class CreateShipment201ResponseShippingRule {
     // add `name` to the URL query string
     if (getName() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%sname%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getName()))));
+    }
+
+    // add `internalName` to the URL query string
+    if (getInternalName() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sinternalName%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getInternalName()))));
     }
 
     // add `carrierId` to the URL query string

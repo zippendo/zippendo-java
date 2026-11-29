@@ -14,6 +14,9 @@
 |**price** | **BigDecimal** | Price in cents |  |
 |**productId** | **String** | Product ID |  [optional] |
 |**variantId** | **String** | Variant ID |  [optional] |
+|**lengthCm** | **BigDecimal** | Per-unit length in centimetres. 0 means unknown. |  [optional] |
+|**widthCm** | **BigDecimal** | Per-unit width in centimetres. 0 means unknown. |  [optional] |
+|**heightCm** | **BigDecimal** | Per-unit height in centimetres. 0 means unknown. |  [optional] |
 
 
 

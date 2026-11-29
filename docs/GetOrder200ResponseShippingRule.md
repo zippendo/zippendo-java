@@ -9,6 +9,7 @@
 |------------ | ------------- | ------------- | -------------|
 |**id** | **String** | Unique shipping rule identifier. |  |
 |**name** | **String** | Display name of the shipping rule. |  |
+|**internalName** | **String** | The rule&#39;s internal name, shown to your team instead of its checkout name. |  [optional] |
 |**carrierId** | **String** | Carrier applied by the rule. |  |
 |**productId** | **String** | Carrier product applied by the rule. |  |
 |**services** | **List&lt;String&gt;** | Additional service codes applied by the rule. |  |

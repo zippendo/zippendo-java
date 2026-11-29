@@ -24,7 +24,9 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
+import com.zippendo.sdk.model.ListOrders200ResponseDataInnerDestination;
 import com.zippendo.sdk.model.ListOrders200ResponseDataInnerOrderChannel;
+import com.zippendo.sdk.model.ListOrders200ResponseDataInnerShippingRule;
 import java.math.BigDecimal;
 import java.util.Arrays;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -48,7 +50,10 @@ import com.zippendo.sdk.ApiClient;
   ListOrders200ResponseDataInner.JSON_PROPERTY_SUBTOTAL_AMOUNT,
   ListOrders200ResponseDataInner.JSON_PROPERTY_TOTAL_AMOUNT,
   ListOrders200ResponseDataInner.JSON_PROPERTY_CURRENCY,
+  ListOrders200ResponseDataInner.JSON_PROPERTY_DESTINATION,
+  ListOrders200ResponseDataInner.JSON_PROPERTY_SHIPPING_RULE,
   ListOrders200ResponseDataInner.JSON_PROPERTY_SHIPMENT_COUNT,
+  ListOrders200ResponseDataInner.JSON_PROPERTY_TRACKING_STATUS,
   ListOrders200ResponseDataInner.JSON_PROPERTY_ORDER_CHANNEL,
   ListOrders200ResponseDataInner.JSON_PROPERTY_CREATED_AT,
   ListOrders200ResponseDataInner.JSON_PROPERTY_UPDATED_AT
@@ -129,9 +134,70 @@ public class ListOrders200ResponseDataInner {
   public static final String JSON_PROPERTY_CURRENCY = "currency";
   private JsonNullable<String> currency = JsonNullable.<String>undefined();
 
+  public static final String JSON_PROPERTY_DESTINATION = "destination";
+  @javax.annotation.Nullable
+  private ListOrders200ResponseDataInnerDestination destination;
+
+  public static final String JSON_PROPERTY_SHIPPING_RULE = "shippingRule";
+  @javax.annotation.Nullable
+  private ListOrders200ResponseDataInnerShippingRule shippingRule;
+
   public static final String JSON_PROPERTY_SHIPMENT_COUNT = "shipmentCount";
   @javax.annotation.Nonnull
   private Integer shipmentCount;
+
+  /**
+   * Where the order&#39;s parcels are, from the tracking of its outbound shipments. With several shipments, an exception or a return shows first, then the shipment furthest behind. Left out while part of the order is not sent yet or has no tracking status.
+   */
+  public enum TrackingStatusEnum {
+    CREATED(String.valueOf("created")),
+    
+    AWAITING_PICKUP(String.valueOf("awaiting_pickup")),
+    
+    PICKED_UP(String.valueOf("picked_up")),
+    
+    IN_TRANSIT(String.valueOf("in_transit")),
+    
+    OUT_FOR_DELIVERY(String.valueOf("out_for_delivery")),
+    
+    READY_FOR_PICKUP(String.valueOf("ready_for_pickup")),
+    
+    DELIVERED(String.valueOf("delivered")),
+    
+    RETURNED(String.valueOf("returned")),
+    
+    EXCEPTION(String.valueOf("exception"));
+
+    private String value;
+
+    TrackingStatusEnum(String value) {
+      this.value = value;
+    }
+
+    @JsonValue
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    @JsonCreator
+    public static TrackingStatusEnum fromValue(String value) {
+      for (TrackingStatusEnum b : TrackingStatusEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+  }
+
+  public static final String JSON_PROPERTY_TRACKING_STATUS = "trackingStatus";
+  @javax.annotation.Nullable
+  private TrackingStatusEnum trackingStatus;
 
   public static final String JSON_PROPERTY_ORDER_CHANNEL = "orderChannel";
   @javax.annotation.Nonnull
@@ -404,6 +470,54 @@ public class ListOrders200ResponseDataInner {
   }
 
 
+  public ListOrders200ResponseDataInner destination(@javax.annotation.Nullable ListOrders200ResponseDataInnerDestination destination) {
+    this.destination = destination;
+    return this;
+  }
+
+  /**
+   * Get destination
+   * @return destination
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_DESTINATION, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public ListOrders200ResponseDataInnerDestination getDestination() {
+    return destination;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_DESTINATION, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setDestination(@javax.annotation.Nullable ListOrders200ResponseDataInnerDestination destination) {
+    this.destination = destination;
+  }
+
+
+  public ListOrders200ResponseDataInner shippingRule(@javax.annotation.Nullable ListOrders200ResponseDataInnerShippingRule shippingRule) {
+    this.shippingRule = shippingRule;
+    return this;
+  }
+
+  /**
+   * Get shippingRule
+   * @return shippingRule
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SHIPPING_RULE, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public ListOrders200ResponseDataInnerShippingRule getShippingRule() {
+    return shippingRule;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SHIPPING_RULE, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setShippingRule(@javax.annotation.Nullable ListOrders200ResponseDataInnerShippingRule shippingRule) {
+    this.shippingRule = shippingRule;
+  }
+
+
   public ListOrders200ResponseDataInner shipmentCount(@javax.annotation.Nonnull Integer shipmentCount) {
     this.shipmentCount = shipmentCount;
     return this;
@@ -427,6 +541,30 @@ public class ListOrders200ResponseDataInner {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setShipmentCount(@javax.annotation.Nonnull Integer shipmentCount) {
     this.shipmentCount = shipmentCount;
+  }
+
+
+  public ListOrders200ResponseDataInner trackingStatus(@javax.annotation.Nullable TrackingStatusEnum trackingStatus) {
+    this.trackingStatus = trackingStatus;
+    return this;
+  }
+
+  /**
+   * Where the order&#39;s parcels are, from the tracking of its outbound shipments. With several shipments, an exception or a return shows first, then the shipment furthest behind. Left out while part of the order is not sent yet or has no tracking status.
+   * @return trackingStatus
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_TRACKING_STATUS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public TrackingStatusEnum getTrackingStatus() {
+    return trackingStatus;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_TRACKING_STATUS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setTrackingStatus(@javax.annotation.Nullable TrackingStatusEnum trackingStatus) {
+    this.trackingStatus = trackingStatus;
   }
 
 
@@ -523,7 +661,10 @@ public class ListOrders200ResponseDataInner {
         equalsNullable(this.subtotalAmount, listOrders200ResponseDataInner.subtotalAmount) &&
         equalsNullable(this.totalAmount, listOrders200ResponseDataInner.totalAmount) &&
         equalsNullable(this.currency, listOrders200ResponseDataInner.currency) &&
+        Objects.equals(this.destination, listOrders200ResponseDataInner.destination) &&
+        Objects.equals(this.shippingRule, listOrders200ResponseDataInner.shippingRule) &&
         Objects.equals(this.shipmentCount, listOrders200ResponseDataInner.shipmentCount) &&
+        Objects.equals(this.trackingStatus, listOrders200ResponseDataInner.trackingStatus) &&
         Objects.equals(this.orderChannel, listOrders200ResponseDataInner.orderChannel) &&
         Objects.equals(this.createdAt, listOrders200ResponseDataInner.createdAt) &&
         Objects.equals(this.updatedAt, listOrders200ResponseDataInner.updatedAt);
@@ -535,7 +676,7 @@ public class ListOrders200ResponseDataInner {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, orderNumber, hashCodeNullable(customerName), hashCodeNullable(customerEmail), status, brandId, hashCodeNullable(subtotalAmount), hashCodeNullable(totalAmount), hashCodeNullable(currency), shipmentCount, orderChannel, createdAt, updatedAt);
+    return Objects.hash(id, orderNumber, hashCodeNullable(customerName), hashCodeNullable(customerEmail), status, brandId, hashCodeNullable(subtotalAmount), hashCodeNullable(totalAmount), hashCodeNullable(currency), destination, shippingRule, shipmentCount, trackingStatus, orderChannel, createdAt, updatedAt);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -558,7 +699,10 @@ public class ListOrders200ResponseDataInner {
     sb.append("    subtotalAmount: ").append(toIndentedString(subtotalAmount)).append("\n");
     sb.append("    totalAmount: ").append(toIndentedString(totalAmount)).append("\n");
     sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
+    sb.append("    destination: ").append(toIndentedString(destination)).append("\n");
+    sb.append("    shippingRule: ").append(toIndentedString(shippingRule)).append("\n");
     sb.append("    shipmentCount: ").append(toIndentedString(shipmentCount)).append("\n");
+    sb.append("    trackingStatus: ").append(toIndentedString(trackingStatus)).append("\n");
     sb.append("    orderChannel: ").append(toIndentedString(orderChannel)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
@@ -651,9 +795,24 @@ public class ListOrders200ResponseDataInner {
       joiner.add(String.format(java.util.Locale.ROOT, "%scurrency%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getCurrency()))));
     }
 
+    // add `destination` to the URL query string
+    if (getDestination() != null) {
+      joiner.add(getDestination().toUrlQueryString(prefix + "destination" + suffix));
+    }
+
+    // add `shippingRule` to the URL query string
+    if (getShippingRule() != null) {
+      joiner.add(getShippingRule().toUrlQueryString(prefix + "shippingRule" + suffix));
+    }
+
     // add `shipmentCount` to the URL query string
     if (getShipmentCount() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%sshipmentCount%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getShipmentCount()))));
+    }
+
+    // add `trackingStatus` to the URL query string
+    if (getTrackingStatus() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%strackingStatus%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getTrackingStatus()))));
     }
 
     // add `orderChannel` to the URL query string

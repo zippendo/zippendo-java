@@ -34,7 +34,8 @@ import com.zippendo.sdk.ApiClient;
  */
 @JsonPropertyOrder({
   ListShippingRules200ResponseDataInnerReturnShippingRule.JSON_PROPERTY_ID,
-  ListShippingRules200ResponseDataInnerReturnShippingRule.JSON_PROPERTY_NAME
+  ListShippingRules200ResponseDataInnerReturnShippingRule.JSON_PROPERTY_NAME,
+  ListShippingRules200ResponseDataInnerReturnShippingRule.JSON_PROPERTY_INTERNAL_NAME
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.24.0")
 public class ListShippingRules200ResponseDataInnerReturnShippingRule {
@@ -45,6 +46,10 @@ public class ListShippingRules200ResponseDataInnerReturnShippingRule {
   public static final String JSON_PROPERTY_NAME = "name";
   @javax.annotation.Nonnull
   private String name;
+
+  public static final String JSON_PROPERTY_INTERNAL_NAME = "internalName";
+  @javax.annotation.Nullable
+  private String internalName;
 
   public ListShippingRules200ResponseDataInnerReturnShippingRule() { 
   }
@@ -97,6 +102,30 @@ public class ListShippingRules200ResponseDataInnerReturnShippingRule {
   }
 
 
+  public ListShippingRules200ResponseDataInnerReturnShippingRule internalName(@javax.annotation.Nullable String internalName) {
+    this.internalName = internalName;
+    return this;
+  }
+
+  /**
+   * Return shipping rule&#39;s internal name
+   * @return internalName
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_INTERNAL_NAME, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public String getInternalName() {
+    return internalName;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_INTERNAL_NAME, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setInternalName(@javax.annotation.Nullable String internalName) {
+    this.internalName = internalName;
+  }
+
+
   /**
    * Return true if this listShippingRules_200_response_data_inner_returnShippingRule object is equal to o.
    */
@@ -110,12 +139,13 @@ public class ListShippingRules200ResponseDataInnerReturnShippingRule {
     }
     ListShippingRules200ResponseDataInnerReturnShippingRule listShippingRules200ResponseDataInnerReturnShippingRule = (ListShippingRules200ResponseDataInnerReturnShippingRule) o;
     return Objects.equals(this.id, listShippingRules200ResponseDataInnerReturnShippingRule.id) &&
-        Objects.equals(this.name, listShippingRules200ResponseDataInnerReturnShippingRule.name);
+        Objects.equals(this.name, listShippingRules200ResponseDataInnerReturnShippingRule.name) &&
+        Objects.equals(this.internalName, listShippingRules200ResponseDataInnerReturnShippingRule.internalName);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name);
+    return Objects.hash(id, name, internalName);
   }
 
   @Override
@@ -124,6 +154,7 @@ public class ListShippingRules200ResponseDataInnerReturnShippingRule {
     sb.append("class ListShippingRules200ResponseDataInnerReturnShippingRule {\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    internalName: ").append(toIndentedString(internalName)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -176,6 +207,11 @@ public class ListShippingRules200ResponseDataInnerReturnShippingRule {
     // add `name` to the URL query string
     if (getName() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%sname%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getName()))));
+    }
+
+    // add `internalName` to the URL query string
+    if (getInternalName() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sinternalName%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getInternalName()))));
     }
 
     return joiner.toString();
