@@ -30,6 +30,7 @@ import com.zippendo.sdk.model.ListShippingRules200ResponseDataInnerAvailabilityI
 import com.zippendo.sdk.model.ListShippingRules200ResponseDataInnerCarrier;
 import com.zippendo.sdk.model.ListShippingRules200ResponseDataInnerConditionsInner;
 import com.zippendo.sdk.model.ListShippingRules200ResponseDataInnerLabelPrinter;
+import com.zippendo.sdk.model.ListShippingRules200ResponseDataInnerProductConditionsInner;
 import com.zippendo.sdk.model.ListShippingRules200ResponseDataInnerReturnShippingRule;
 import com.zippendo.sdk.model.ListShippingRules200ResponseDataInnerTranslationsValue;
 import java.math.BigDecimal;
@@ -70,6 +71,7 @@ import com.zippendo.sdk.ApiClient;
   ListShippingRules200ResponseDataInner.JSON_PROPERTY_MAX_ORDER_VALUE,
   ListShippingRules200ResponseDataInner.JSON_PROPERTY_CONDITIONS,
   ListShippingRules200ResponseDataInner.JSON_PROPERTY_AVAILABILITY,
+  ListShippingRules200ResponseDataInner.JSON_PROPERTY_PRODUCT_CONDITIONS,
   ListShippingRules200ResponseDataInner.JSON_PROPERTY_GENERATE_PROFORMA_INVOICE,
   ListShippingRules200ResponseDataInner.JSON_PROPERTY_GENERATE_COMMERCIAL_INVOICE,
   ListShippingRules200ResponseDataInner.JSON_PROPERTY_GENERATE_PACKING_LIST,
@@ -206,6 +208,10 @@ public class ListShippingRules200ResponseDataInner {
   public static final String JSON_PROPERTY_AVAILABILITY = "availability";
   @javax.annotation.Nonnull
   private List<ListShippingRules200ResponseDataInnerAvailabilityInner> availability = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_PRODUCT_CONDITIONS = "productConditions";
+  @javax.annotation.Nonnull
+  private List<ListShippingRules200ResponseDataInnerProductConditionsInner> productConditions = new ArrayList<>();
 
   public static final String JSON_PROPERTY_GENERATE_PROFORMA_INVOICE = "generateProformaInvoice";
   @javax.annotation.Nonnull
@@ -800,7 +806,7 @@ public class ListShippingRules200ResponseDataInner {
   }
 
   /**
-   * Price tiers; the cheapest tier the cart meets prices the rate
+   * Price tiers; when no &#x60;productConditions&#x60; entry matches, the cheapest tier the cart meets prices the rate
    * @return conditions
    */
   @javax.annotation.Nonnull
@@ -847,6 +853,38 @@ public class ListShippingRules200ResponseDataInner {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setAvailability(@javax.annotation.Nonnull List<ListShippingRules200ResponseDataInnerAvailabilityInner> availability) {
     this.availability = availability;
+  }
+
+
+  public ListShippingRules200ResponseDataInner productConditions(@javax.annotation.Nonnull List<ListShippingRules200ResponseDataInnerProductConditionsInner> productConditions) {
+    this.productConditions = productConditions;
+    return this;
+  }
+
+  public ListShippingRules200ResponseDataInner addProductConditionsItem(ListShippingRules200ResponseDataInnerProductConditionsInner productConditionsItem) {
+    if (this.productConditions == null) {
+      this.productConditions = new ArrayList<>();
+    }
+    this.productConditions.add(productConditionsItem);
+    return this;
+  }
+
+  /**
+   * Price tiers on the products in the cart: SKUs and item sizes. The first one the cart matches prices the rate, ahead of the &#x60;conditions&#x60; tiers; the rate is offered when a tier in either list matches.
+   * @return productConditions
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_PRODUCT_CONDITIONS, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public List<ListShippingRules200ResponseDataInnerProductConditionsInner> getProductConditions() {
+    return productConditions;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_PRODUCT_CONDITIONS, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setProductConditions(@javax.annotation.Nonnull List<ListShippingRules200ResponseDataInnerProductConditionsInner> productConditions) {
+    this.productConditions = productConditions;
   }
 
 
@@ -1362,6 +1400,7 @@ public class ListShippingRules200ResponseDataInner {
         Objects.equals(this.maxOrderValue, listShippingRules200ResponseDataInner.maxOrderValue) &&
         Objects.equals(this.conditions, listShippingRules200ResponseDataInner.conditions) &&
         Objects.equals(this.availability, listShippingRules200ResponseDataInner.availability) &&
+        Objects.equals(this.productConditions, listShippingRules200ResponseDataInner.productConditions) &&
         Objects.equals(this.generateProformaInvoice, listShippingRules200ResponseDataInner.generateProformaInvoice) &&
         Objects.equals(this.generateCommercialInvoice, listShippingRules200ResponseDataInner.generateCommercialInvoice) &&
         Objects.equals(this.generatePackingList, listShippingRules200ResponseDataInner.generatePackingList) &&
@@ -1389,7 +1428,7 @@ public class ListShippingRules200ResponseDataInner {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, internalName, description, translations, direction, carrierId, productId, services, additionalParameters, addressId, receivingCountries, emailNotification, phoneNotification, minWeight, maxWeight, minOrderValue, maxOrderValue, conditions, availability, generateProformaInvoice, generateCommercialInvoice, generatePackingList, autoPrintLabels, autoPrintDocuments, autoPrintTrigger, labelPrinterId, documentPrinterId, returnShippingRuleId, autoCreateReturnShipment, orgId, brandId, createdAt, updatedAt, carrier, address, hashCodeNullable(labelPrinter), hashCodeNullable(documentPrinter), hashCodeNullable(returnShippingRule));
+    return Objects.hash(id, name, internalName, description, translations, direction, carrierId, productId, services, additionalParameters, addressId, receivingCountries, emailNotification, phoneNotification, minWeight, maxWeight, minOrderValue, maxOrderValue, conditions, availability, productConditions, generateProformaInvoice, generateCommercialInvoice, generatePackingList, autoPrintLabels, autoPrintDocuments, autoPrintTrigger, labelPrinterId, documentPrinterId, returnShippingRuleId, autoCreateReturnShipment, orgId, brandId, createdAt, updatedAt, carrier, address, hashCodeNullable(labelPrinter), hashCodeNullable(documentPrinter), hashCodeNullable(returnShippingRule));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1423,6 +1462,7 @@ public class ListShippingRules200ResponseDataInner {
     sb.append("    maxOrderValue: ").append(toIndentedString(maxOrderValue)).append("\n");
     sb.append("    conditions: ").append(toIndentedString(conditions)).append("\n");
     sb.append("    availability: ").append(toIndentedString(availability)).append("\n");
+    sb.append("    productConditions: ").append(toIndentedString(productConditions)).append("\n");
     sb.append("    generateProformaInvoice: ").append(toIndentedString(generateProformaInvoice)).append("\n");
     sb.append("    generateCommercialInvoice: ").append(toIndentedString(generateCommercialInvoice)).append("\n");
     sb.append("    generatePackingList: ").append(toIndentedString(generatePackingList)).append("\n");
@@ -1609,6 +1649,16 @@ public class ListShippingRules200ResponseDataInner {
       for (int i = 0; i < getAvailability().size(); i++) {
         if (getAvailability().get(i) != null) {
           joiner.add(getAvailability().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%savailability%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
+        }
+      }
+    }
+
+    // add `productConditions` to the URL query string
+    if (getProductConditions() != null) {
+      for (int i = 0; i < getProductConditions().size(); i++) {
+        if (getProductConditions().get(i) != null) {
+          joiner.add(getProductConditions().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sproductConditions%s%s", prefix, suffix,
           "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }

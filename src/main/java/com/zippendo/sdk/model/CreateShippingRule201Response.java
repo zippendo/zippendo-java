@@ -27,6 +27,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import com.zippendo.sdk.model.ListShippingRules200ResponseDataInnerAdditionalParametersValue;
 import com.zippendo.sdk.model.ListShippingRules200ResponseDataInnerAvailabilityInner;
 import com.zippendo.sdk.model.ListShippingRules200ResponseDataInnerConditionsInner;
+import com.zippendo.sdk.model.ListShippingRules200ResponseDataInnerProductConditionsInner;
 import com.zippendo.sdk.model.ListShippingRules200ResponseDataInnerTranslationsValue;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -62,6 +63,7 @@ import com.zippendo.sdk.ApiClient;
   CreateShippingRule201Response.JSON_PROPERTY_MAX_ORDER_VALUE,
   CreateShippingRule201Response.JSON_PROPERTY_CONDITIONS,
   CreateShippingRule201Response.JSON_PROPERTY_AVAILABILITY,
+  CreateShippingRule201Response.JSON_PROPERTY_PRODUCT_CONDITIONS,
   CreateShippingRule201Response.JSON_PROPERTY_GENERATE_PROFORMA_INVOICE,
   CreateShippingRule201Response.JSON_PROPERTY_GENERATE_COMMERCIAL_INVOICE,
   CreateShippingRule201Response.JSON_PROPERTY_GENERATE_PACKING_LIST,
@@ -193,6 +195,10 @@ public class CreateShippingRule201Response {
   public static final String JSON_PROPERTY_AVAILABILITY = "availability";
   @javax.annotation.Nonnull
   private List<ListShippingRules200ResponseDataInnerAvailabilityInner> availability = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_PRODUCT_CONDITIONS = "productConditions";
+  @javax.annotation.Nonnull
+  private List<ListShippingRules200ResponseDataInnerProductConditionsInner> productConditions = new ArrayList<>();
 
   public static final String JSON_PROPERTY_GENERATE_PROFORMA_INVOICE = "generateProformaInvoice";
   @javax.annotation.Nonnull
@@ -770,7 +776,7 @@ public class CreateShippingRule201Response {
   }
 
   /**
-   * Price tiers; the cheapest tier the cart meets prices the rate
+   * Price tiers; when no &#x60;productConditions&#x60; entry matches, the cheapest tier the cart meets prices the rate
    * @return conditions
    */
   @javax.annotation.Nonnull
@@ -817,6 +823,38 @@ public class CreateShippingRule201Response {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setAvailability(@javax.annotation.Nonnull List<ListShippingRules200ResponseDataInnerAvailabilityInner> availability) {
     this.availability = availability;
+  }
+
+
+  public CreateShippingRule201Response productConditions(@javax.annotation.Nonnull List<ListShippingRules200ResponseDataInnerProductConditionsInner> productConditions) {
+    this.productConditions = productConditions;
+    return this;
+  }
+
+  public CreateShippingRule201Response addProductConditionsItem(ListShippingRules200ResponseDataInnerProductConditionsInner productConditionsItem) {
+    if (this.productConditions == null) {
+      this.productConditions = new ArrayList<>();
+    }
+    this.productConditions.add(productConditionsItem);
+    return this;
+  }
+
+  /**
+   * Price tiers on the products in the cart: SKUs and item sizes. The first one the cart matches prices the rate, ahead of the &#x60;conditions&#x60; tiers; the rate is offered when a tier in either list matches.
+   * @return productConditions
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_PRODUCT_CONDITIONS, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public List<ListShippingRules200ResponseDataInnerProductConditionsInner> getProductConditions() {
+    return productConditions;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_PRODUCT_CONDITIONS, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setProductConditions(@javax.annotation.Nonnull List<ListShippingRules200ResponseDataInnerProductConditionsInner> productConditions) {
+    this.productConditions = productConditions;
   }
 
 
@@ -1188,6 +1226,7 @@ public class CreateShippingRule201Response {
         Objects.equals(this.maxOrderValue, createShippingRule201Response.maxOrderValue) &&
         Objects.equals(this.conditions, createShippingRule201Response.conditions) &&
         Objects.equals(this.availability, createShippingRule201Response.availability) &&
+        Objects.equals(this.productConditions, createShippingRule201Response.productConditions) &&
         Objects.equals(this.generateProformaInvoice, createShippingRule201Response.generateProformaInvoice) &&
         Objects.equals(this.generateCommercialInvoice, createShippingRule201Response.generateCommercialInvoice) &&
         Objects.equals(this.generatePackingList, createShippingRule201Response.generatePackingList) &&
@@ -1206,7 +1245,7 @@ public class CreateShippingRule201Response {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, internalName, description, translations, direction, carrierId, productId, services, additionalParameters, addressId, receivingCountries, emailNotification, phoneNotification, minWeight, maxWeight, minOrderValue, maxOrderValue, conditions, availability, generateProformaInvoice, generateCommercialInvoice, generatePackingList, autoPrintLabels, autoPrintDocuments, autoPrintTrigger, labelPrinterId, documentPrinterId, returnShippingRuleId, autoCreateReturnShipment, orgId, brandId, createdAt, updatedAt);
+    return Objects.hash(id, name, internalName, description, translations, direction, carrierId, productId, services, additionalParameters, addressId, receivingCountries, emailNotification, phoneNotification, minWeight, maxWeight, minOrderValue, maxOrderValue, conditions, availability, productConditions, generateProformaInvoice, generateCommercialInvoice, generatePackingList, autoPrintLabels, autoPrintDocuments, autoPrintTrigger, labelPrinterId, documentPrinterId, returnShippingRuleId, autoCreateReturnShipment, orgId, brandId, createdAt, updatedAt);
   }
 
   @Override
@@ -1233,6 +1272,7 @@ public class CreateShippingRule201Response {
     sb.append("    maxOrderValue: ").append(toIndentedString(maxOrderValue)).append("\n");
     sb.append("    conditions: ").append(toIndentedString(conditions)).append("\n");
     sb.append("    availability: ").append(toIndentedString(availability)).append("\n");
+    sb.append("    productConditions: ").append(toIndentedString(productConditions)).append("\n");
     sb.append("    generateProformaInvoice: ").append(toIndentedString(generateProformaInvoice)).append("\n");
     sb.append("    generateCommercialInvoice: ").append(toIndentedString(generateCommercialInvoice)).append("\n");
     sb.append("    generatePackingList: ").append(toIndentedString(generatePackingList)).append("\n");
@@ -1414,6 +1454,16 @@ public class CreateShippingRule201Response {
       for (int i = 0; i < getAvailability().size(); i++) {
         if (getAvailability().get(i) != null) {
           joiner.add(getAvailability().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%savailability%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
+        }
+      }
+    }
+
+    // add `productConditions` to the URL query string
+    if (getProductConditions() != null) {
+      for (int i = 0; i < getProductConditions().size(); i++) {
+        if (getProductConditions().get(i) != null) {
+          joiner.add(getProductConditions().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sproductConditions%s%s", prefix, suffix,
           "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }

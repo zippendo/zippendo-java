@@ -25,8 +25,9 @@
 |**maxWeight** | **BigDecimal** | Maximum allowed weight in kg. Orders exceeding this are excluded from the rule. |  |
 |**minOrderValue** | **BigDecimal** | Minimum required order value in currency units. Orders below this are excluded from the rule. |  |
 |**maxOrderValue** | **BigDecimal** | Maximum allowed order value in currency units. Orders exceeding this are excluded from the rule. |  |
-|**conditions** | [**List&lt;ListShippingRules200ResponseDataInnerConditionsInner&gt;**](ListShippingRules200ResponseDataInnerConditionsInner.md) | Price tiers; the cheapest tier the cart meets prices the rate |  |
+|**conditions** | [**List&lt;ListShippingRules200ResponseDataInnerConditionsInner&gt;**](ListShippingRules200ResponseDataInnerConditionsInner.md) | Price tiers; when no &#x60;productConditions&#x60; entry matches, the cheapest tier the cart meets prices the rate |  |
 |**availability** | [**List&lt;ListShippingRules200ResponseDataInnerAvailabilityInner&gt;**](ListShippingRules200ResponseDataInnerAvailabilityInner.md) | Conditions the cart must all meet for the rate to be offered, in addition to the weight and order value limits. |  |
+|**productConditions** | [**List&lt;ListShippingRules200ResponseDataInnerProductConditionsInner&gt;**](ListShippingRules200ResponseDataInnerProductConditionsInner.md) | Price tiers on the products in the cart: SKUs and item sizes. The first one the cart matches prices the rate, ahead of the &#x60;conditions&#x60; tiers; the rate is offered when a tier in either list matches. |  |
 |**generateProformaInvoice** | **Boolean** | Generate proforma invoice for shipments |  |
 |**generateCommercialInvoice** | **Boolean** | Generate commercial invoice for international shipments |  |
 |**generatePackingList** | **Boolean** | Generate a packing slip with parcel and item details |  |

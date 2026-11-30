@@ -10751,6 +10751,123 @@ components:
       oneOf:
       - $ref: "#/components/schemas/listShippingRules_200_response_data_inner_availability_inner_oneOf"
       - $ref: "#/components/schemas/listShippingRules_200_response_data_inner_availability_inner_oneOf_1"
+    listShippingRules_200_response_data_inner_productConditions_inner_oneOf:
+      additionalProperties: false
+      properties:
+        type:
+          description: Condition type discriminator
+          enum:
+          - products
+          example: products
+          type: string
+        match:
+          description: "`containsAny`: at least one cart item matches a listed SKU.\
+            \ `containsAll`: every listed SKU is in the cart. `containsNone`: no cart\
+            \ item matches a listed SKU. `containsOnly`: every cart item matches a\
+            \ listed SKU."
+          enum:
+          - containsAny
+          - containsAll
+          - containsNone
+          - containsOnly
+          example: containsNone
+          type: string
+        skus:
+          description: The SKUs the condition looks for
+          example:
+          - SOFA-*
+          - TABLE-140
+          items:
+            description: "A SKU, or a SKU prefix ending in `*`. Case-insensitive."
+            example: SOFA-*
+            maxLength: 100
+            minLength: 1
+            type: string
+          maxItems: 500
+          minItems: 1
+          type: array
+        shippingPrice:
+          description: Shipping price when the condition matches
+          example: 300
+          minimum: 0
+          type: number
+        currency:
+          description: ISO 4217 currency code
+          example: DKK
+          maxLength: 3
+          minLength: 3
+          type: string
+      required:
+      - currency
+      - match
+      - shippingPrice
+      - skus
+      - type
+      type: object
+    listShippingRules_200_response_data_inner_productConditions_inner_oneOf_1:
+      additionalProperties: false
+      properties:
+        type:
+          description: Condition type discriminator
+          enum:
+          - dimensions
+          example: dimensions
+          type: string
+        match:
+          description: "`allItemsFit`: every cart item has all three sides and fits\
+            \ within the size, in any orientation. `anyItemExceeds`: at least one\
+            \ item's known sides do not fit. An item without dimensions counts as\
+            \ neither."
+          enum:
+          - allItemsFit
+          - anyItemExceeds
+          example: allItemsFit
+          type: string
+        lengthCm:
+          description: Length in cm
+          example: 100
+          exclusiveMinimum: true
+          maximum: 10000
+          minimum: 0
+          type: number
+        widthCm:
+          description: Width in cm
+          example: 50
+          exclusiveMinimum: true
+          maximum: 10000
+          minimum: 0
+          type: number
+        heightCm:
+          description: Height in cm
+          example: 50
+          exclusiveMinimum: true
+          maximum: 10000
+          minimum: 0
+          type: number
+        shippingPrice:
+          description: Shipping price when the condition matches
+          example: 300
+          minimum: 0
+          type: number
+        currency:
+          description: ISO 4217 currency code
+          example: DKK
+          maxLength: 3
+          minLength: 3
+          type: string
+      required:
+      - currency
+      - heightCm
+      - lengthCm
+      - match
+      - shippingPrice
+      - type
+      - widthCm
+      type: object
+    listShippingRules_200_response_data_inner_productConditions_inner:
+      oneOf:
+      - $ref: "#/components/schemas/listShippingRules_200_response_data_inner_productConditions_inner_oneOf"
+      - $ref: "#/components/schemas/listShippingRules_200_response_data_inner_productConditions_inner_oneOf_1"
     listShippingRules_200_response_data_inner_carrier:
       additionalProperties: false
       example:
@@ -10897,6 +11014,13 @@ components:
           match: containsNone
           skus:
           - SOFA-*
+        productConditions:
+        - type: products
+          match: containsAny
+          skus:
+          - SOFA-*
+          shippingPrice: 300
+          currency: DKK
         generateProformaInvoice: false
         generateCommercialInvoice: false
         generatePackingList: false
@@ -11075,7 +11199,8 @@ components:
           nullable: true
           type: number
         conditions:
-          description: Price tiers; the cheapest tier the cart meets prices the rate
+          description: "Price tiers; when no `productConditions` entry matches, the\
+            \ cheapest tier the cart meets prices the rate"
           example:
           - type: flatRate
             shippingPrice: 39
@@ -11093,6 +11218,21 @@ components:
             - SOFA-*
           items:
             $ref: "#/components/schemas/listShippingRules_200_response_data_inner_availability_inner"
+          maxItems: 20
+          type: array
+        productConditions:
+          description: "Price tiers on the products in the cart: SKUs and item sizes.\
+            \ The first one the cart matches prices the rate, ahead of the `conditions`\
+            \ tiers; the rate is offered when a tier in either list matches."
+          example:
+          - type: products
+            match: containsAny
+            skus:
+            - SOFA-*
+            shippingPrice: 300
+            currency: DKK
+          items:
+            $ref: "#/components/schemas/listShippingRules_200_response_data_inner_productConditions_inner"
           maxItems: 20
           type: array
         generateProformaInvoice:
@@ -11206,6 +11346,7 @@ components:
       - name
       - orgId
       - phoneNotification
+      - productConditions
       - productId
       - receivingCountries
       - returnShippingRuleId
@@ -11256,6 +11397,13 @@ components:
             match: containsNone
             skus:
             - SOFA-*
+          productConditions:
+          - type: products
+            match: containsAny
+            skus:
+            - SOFA-*
+            shippingPrice: 300
+            currency: DKK
           generateProformaInvoice: false
           generateCommercialInvoice: false
           generatePackingList: false
@@ -11350,6 +11498,13 @@ components:
             match: containsNone
             skus:
             - SOFA-*
+          productConditions:
+          - type: products
+            match: containsAny
+            skus:
+            - SOFA-*
+            shippingPrice: 300
+            currency: DKK
           generateProformaInvoice: false
           generateCommercialInvoice: false
           generatePackingList: false
@@ -11780,6 +11935,121 @@ components:
       oneOf:
       - $ref: "#/components/schemas/createShippingRule_request_availability_inner_oneOf"
       - $ref: "#/components/schemas/createShippingRule_request_availability_inner_oneOf_1"
+    createShippingRule_request_productConditions_inner_oneOf:
+      properties:
+        type:
+          description: Condition type discriminator
+          enum:
+          - products
+          example: products
+          type: string
+        match:
+          description: "`containsAny`: at least one cart item matches a listed SKU.\
+            \ `containsAll`: every listed SKU is in the cart. `containsNone`: no cart\
+            \ item matches a listed SKU. `containsOnly`: every cart item matches a\
+            \ listed SKU."
+          enum:
+          - containsAny
+          - containsAll
+          - containsNone
+          - containsOnly
+          example: containsNone
+          type: string
+        skus:
+          description: The SKUs the condition looks for
+          example:
+          - SOFA-*
+          - TABLE-140
+          items:
+            description: "A SKU, or a SKU prefix ending in `*`. Case-insensitive."
+            example: SOFA-*
+            maxLength: 100
+            minLength: 1
+            type: string
+          maxItems: 500
+          minItems: 1
+          type: array
+        shippingPrice:
+          description: Shipping price when the condition matches
+          example: 300
+          minimum: 0
+          type: number
+        currency:
+          description: ISO 4217 currency code
+          example: DKK
+          maxLength: 3
+          minLength: 3
+          type: string
+      required:
+      - currency
+      - match
+      - shippingPrice
+      - skus
+      - type
+      type: object
+    createShippingRule_request_productConditions_inner_oneOf_1:
+      properties:
+        type:
+          description: Condition type discriminator
+          enum:
+          - dimensions
+          example: dimensions
+          type: string
+        match:
+          description: "`allItemsFit`: every cart item has all three sides and fits\
+            \ within the size, in any orientation. `anyItemExceeds`: at least one\
+            \ item's known sides do not fit. An item without dimensions counts as\
+            \ neither."
+          enum:
+          - allItemsFit
+          - anyItemExceeds
+          example: allItemsFit
+          type: string
+        lengthCm:
+          description: Length in cm
+          example: 100
+          exclusiveMinimum: true
+          maximum: 10000
+          minimum: 0
+          type: number
+        widthCm:
+          description: Width in cm
+          example: 50
+          exclusiveMinimum: true
+          maximum: 10000
+          minimum: 0
+          type: number
+        heightCm:
+          description: Height in cm
+          example: 50
+          exclusiveMinimum: true
+          maximum: 10000
+          minimum: 0
+          type: number
+        shippingPrice:
+          description: Shipping price when the condition matches
+          example: 300
+          minimum: 0
+          type: number
+        currency:
+          description: ISO 4217 currency code
+          example: DKK
+          maxLength: 3
+          minLength: 3
+          type: string
+      required:
+      - currency
+      - heightCm
+      - lengthCm
+      - match
+      - shippingPrice
+      - type
+      - widthCm
+      type: object
+    createShippingRule_request_productConditions_inner:
+      oneOf:
+      - $ref: "#/components/schemas/createShippingRule_request_productConditions_inner_oneOf"
+      - $ref: "#/components/schemas/createShippingRule_request_productConditions_inner_oneOf_1"
     createShippingRule_request:
       properties:
         name:
@@ -11896,7 +12166,8 @@ components:
           nullable: true
           type: number
         conditions:
-          description: Price tiers; the cheapest tier the cart meets prices the rate
+          description: "Price tiers; when no `productConditions` entry matches, the\
+            \ cheapest tier the cart meets prices the rate"
           example:
           - type: flatRate
             shippingPrice: 39
@@ -11914,6 +12185,21 @@ components:
             - SOFA-*
           items:
             $ref: "#/components/schemas/createShippingRule_request_availability_inner"
+          maxItems: 20
+          type: array
+        productConditions:
+          description: "Price tiers on the products in the cart: SKUs and item sizes.\
+            \ The first one the cart matches prices the rate, ahead of the `conditions`\
+            \ tiers; the rate is offered when a tier in either list matches."
+          example:
+          - type: products
+            match: containsAny
+            skus:
+            - SOFA-*
+            shippingPrice: 300
+            currency: DKK
+          items:
+            $ref: "#/components/schemas/createShippingRule_request_productConditions_inner"
           maxItems: 20
           type: array
         generateProformaInvoice:
@@ -12028,6 +12314,13 @@ components:
           match: containsNone
           skus:
           - SOFA-*
+        productConditions:
+        - type: products
+          match: containsAny
+          skus:
+          - SOFA-*
+          shippingPrice: 300
+          currency: DKK
         generateProformaInvoice: false
         generateCommercialInvoice: false
         generatePackingList: false
@@ -12165,7 +12458,8 @@ components:
           nullable: true
           type: number
         conditions:
-          description: Price tiers; the cheapest tier the cart meets prices the rate
+          description: "Price tiers; when no `productConditions` entry matches, the\
+            \ cheapest tier the cart meets prices the rate"
           example:
           - type: flatRate
             shippingPrice: 39
@@ -12183,6 +12477,21 @@ components:
             - SOFA-*
           items:
             $ref: "#/components/schemas/listShippingRules_200_response_data_inner_availability_inner"
+          maxItems: 20
+          type: array
+        productConditions:
+          description: "Price tiers on the products in the cart: SKUs and item sizes.\
+            \ The first one the cart matches prices the rate, ahead of the `conditions`\
+            \ tiers; the rate is offered when a tier in either list matches."
+          example:
+          - type: products
+            match: containsAny
+            skus:
+            - SOFA-*
+            shippingPrice: 300
+            currency: DKK
+          items:
+            $ref: "#/components/schemas/listShippingRules_200_response_data_inner_productConditions_inner"
           maxItems: 20
           type: array
         generateProformaInvoice:
@@ -12284,6 +12593,7 @@ components:
       - name
       - orgId
       - phoneNotification
+      - productConditions
       - productId
       - receivingCountries
       - returnShippingRuleId
@@ -12415,7 +12725,8 @@ components:
           nullable: true
           type: number
         conditions:
-          description: Price tiers; the cheapest tier the cart meets prices the rate
+          description: "Price tiers; when no `productConditions` entry matches, the\
+            \ cheapest tier the cart meets prices the rate"
           example:
           - type: flatRate
             shippingPrice: 39
@@ -12433,6 +12744,21 @@ components:
             - SOFA-*
           items:
             $ref: "#/components/schemas/createShippingRule_request_availability_inner"
+          maxItems: 20
+          type: array
+        productConditions:
+          description: "Price tiers on the products in the cart: SKUs and item sizes.\
+            \ The first one the cart matches prices the rate, ahead of the `conditions`\
+            \ tiers; the rate is offered when a tier in either list matches."
+          example:
+          - type: products
+            match: containsAny
+            skus:
+            - SOFA-*
+            shippingPrice: 300
+            currency: DKK
+          items:
+            $ref: "#/components/schemas/createShippingRule_request_productConditions_inner"
           maxItems: 20
           type: array
         generateProformaInvoice:
