@@ -194,7 +194,7 @@ ApiResponse<[**CreateShippingRule201Response**](CreateShippingRule201Response.md
 
 Delete shipping rule
 
-Deletes a shipping rule belonging to the organization.
+Deletes a shipping rule belonging to the organization. Returns 409 while a return made with a return method that books with this rule waits for approval or for its return shipment.
 
 ### Example
 
@@ -264,6 +264,7 @@ public class Example {
 | **200** | Default Response |  -  |
 | **403** | Default Response |  -  |
 | **404** | Default Response |  -  |
+| **409** | Default Response |  -  |
 
 ## deleteShippingRuleWithHttpInfo
 
@@ -271,7 +272,7 @@ public class Example {
 
 Delete shipping rule
 
-Deletes a shipping rule belonging to the organization.
+Deletes a shipping rule belonging to the organization. Returns 409 while a return made with a return method that books with this rule waits for approval or for its return shipment.
 
 ### Example
 
@@ -344,6 +345,7 @@ ApiResponse<[**DeleteShippingRule200Response**](DeleteShippingRule200Response.md
 | **200** | Default Response |  -  |
 | **403** | Default Response |  -  |
 | **404** | Default Response |  -  |
+| **409** | Default Response |  -  |
 
 
 <a id="APIdeleteShippingRuleRequest"></a>

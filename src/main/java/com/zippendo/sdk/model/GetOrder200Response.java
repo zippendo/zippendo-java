@@ -26,6 +26,8 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.zippendo.sdk.model.CreateOrder201ResponseShippingAddress;
 import com.zippendo.sdk.model.GetOrder200ResponseOrderLinesInner;
+import com.zippendo.sdk.model.GetOrder200ResponseReturnInfo;
+import com.zippendo.sdk.model.GetOrder200ResponseReturnOrdersInner;
 import com.zippendo.sdk.model.GetOrder200ResponseShipmentsInner;
 import com.zippendo.sdk.model.GetOrder200ResponseShippingRule;
 import com.zippendo.sdk.model.ListOrders200ResponseDataInnerOrderChannel;
@@ -58,6 +60,7 @@ import com.zippendo.sdk.ApiClient;
   GetOrder200Response.JSON_PROPERTY_TOTAL_AMOUNT,
   GetOrder200Response.JSON_PROPERTY_CURRENCY,
   GetOrder200Response.JSON_PROPERTY_STATUS,
+  GetOrder200Response.JSON_PROPERTY_TYPE,
   GetOrder200Response.JSON_PROPERTY_SHIPPING_RULE_ID,
   GetOrder200Response.JSON_PROPERTY_NOTES,
   GetOrder200Response.JSON_PROPERTY_EXTERNAL_DATA,
@@ -67,6 +70,8 @@ import com.zippendo.sdk.ApiClient;
   GetOrder200Response.JSON_PROPERTY_UPDATED_AT,
   GetOrder200Response.JSON_PROPERTY_ORDER_CHANNEL,
   GetOrder200Response.JSON_PROPERTY_SHIPPING_RULE,
+  GetOrder200Response.JSON_PROPERTY_RETURN_INFO,
+  GetOrder200Response.JSON_PROPERTY_RETURN_ORDERS,
   GetOrder200Response.JSON_PROPERTY_SHIPMENTS
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.24.0")
@@ -151,6 +156,45 @@ public class GetOrder200Response {
   @javax.annotation.Nonnull
   private StatusEnum status;
 
+  /**
+   * Whether the order is a sale or a return of one.
+   */
+  public enum TypeEnum {
+    SALE(String.valueOf("sale")),
+    
+    RETURN(String.valueOf("return"));
+
+    private String value;
+
+    TypeEnum(String value) {
+      this.value = value;
+    }
+
+    @JsonValue
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    @JsonCreator
+    public static TypeEnum fromValue(String value) {
+      for (TypeEnum b : TypeEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+  }
+
+  public static final String JSON_PROPERTY_TYPE = "type";
+  @javax.annotation.Nullable
+  private TypeEnum type;
+
   public static final String JSON_PROPERTY_SHIPPING_RULE_ID = "shippingRuleId";
   private JsonNullable<String> shippingRuleId = JsonNullable.<String>undefined();
 
@@ -182,6 +226,13 @@ public class GetOrder200Response {
 
   public static final String JSON_PROPERTY_SHIPPING_RULE = "shippingRule";
   private JsonNullable<GetOrder200ResponseShippingRule> shippingRule = JsonNullable.<GetOrder200ResponseShippingRule>undefined();
+
+  public static final String JSON_PROPERTY_RETURN_INFO = "returnInfo";
+  private JsonNullable<GetOrder200ResponseReturnInfo> returnInfo = JsonNullable.<GetOrder200ResponseReturnInfo>undefined();
+
+  public static final String JSON_PROPERTY_RETURN_ORDERS = "returnOrders";
+  @javax.annotation.Nullable
+  private List<GetOrder200ResponseReturnOrdersInner> returnOrders = new ArrayList<>();
 
   public static final String JSON_PROPERTY_SHIPMENTS = "shipments";
   @javax.annotation.Nonnull
@@ -518,6 +569,30 @@ public class GetOrder200Response {
   }
 
 
+  public GetOrder200Response type(@javax.annotation.Nullable TypeEnum type) {
+    this.type = type;
+    return this;
+  }
+
+  /**
+   * Whether the order is a sale or a return of one.
+   * @return type
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public TypeEnum getType() {
+    return type;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setType(@javax.annotation.Nullable TypeEnum type) {
+    this.type = type;
+  }
+
+
   public GetOrder200Response shippingRuleId(@javax.annotation.Nullable String shippingRuleId) {
     this.shippingRuleId = JsonNullable.<String>of(shippingRuleId);
     return this;
@@ -778,6 +853,70 @@ public class GetOrder200Response {
   }
 
 
+  public GetOrder200Response returnInfo(@javax.annotation.Nullable GetOrder200ResponseReturnInfo returnInfo) {
+    this.returnInfo = JsonNullable.<GetOrder200ResponseReturnInfo>of(returnInfo);
+    return this;
+  }
+
+  /**
+   * Get returnInfo
+   * @return returnInfo
+   */
+  @javax.annotation.Nullable
+  @JsonIgnore
+  public GetOrder200ResponseReturnInfo getReturnInfo() {
+        return returnInfo.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_RETURN_INFO, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<GetOrder200ResponseReturnInfo> getReturnInfo_JsonNullable() {
+    return returnInfo;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_RETURN_INFO)
+  public void setReturnInfo_JsonNullable(JsonNullable<GetOrder200ResponseReturnInfo> returnInfo) {
+    this.returnInfo = returnInfo;
+  }
+
+  public void setReturnInfo(@javax.annotation.Nullable GetOrder200ResponseReturnInfo returnInfo) {
+    this.returnInfo = JsonNullable.<GetOrder200ResponseReturnInfo>of(returnInfo);
+  }
+
+
+  public GetOrder200Response returnOrders(@javax.annotation.Nullable List<GetOrder200ResponseReturnOrdersInner> returnOrders) {
+    this.returnOrders = returnOrders;
+    return this;
+  }
+
+  public GetOrder200Response addReturnOrdersItem(GetOrder200ResponseReturnOrdersInner returnOrdersItem) {
+    if (this.returnOrders == null) {
+      this.returnOrders = new ArrayList<>();
+    }
+    this.returnOrders.add(returnOrdersItem);
+    return this;
+  }
+
+  /**
+   * Return orders made from this sale.
+   * @return returnOrders
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_RETURN_ORDERS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<GetOrder200ResponseReturnOrdersInner> getReturnOrders() {
+    return returnOrders;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_RETURN_ORDERS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setReturnOrders(@javax.annotation.Nullable List<GetOrder200ResponseReturnOrdersInner> returnOrders) {
+    this.returnOrders = returnOrders;
+  }
+
+
   public GetOrder200Response shipments(@javax.annotation.Nonnull List<GetOrder200ResponseShipmentsInner> shipments) {
     this.shipments = shipments;
     return this;
@@ -833,6 +972,7 @@ public class GetOrder200Response {
         equalsNullable(this.totalAmount, getOrder200Response.totalAmount) &&
         equalsNullable(this.currency, getOrder200Response.currency) &&
         Objects.equals(this.status, getOrder200Response.status) &&
+        Objects.equals(this.type, getOrder200Response.type) &&
         equalsNullable(this.shippingRuleId, getOrder200Response.shippingRuleId) &&
         equalsNullable(this.notes, getOrder200Response.notes) &&
         equalsNullable(this.externalData, getOrder200Response.externalData) &&
@@ -842,6 +982,8 @@ public class GetOrder200Response {
         Objects.equals(this.updatedAt, getOrder200Response.updatedAt) &&
         Objects.equals(this.orderChannel, getOrder200Response.orderChannel) &&
         equalsNullable(this.shippingRule, getOrder200Response.shippingRule) &&
+        equalsNullable(this.returnInfo, getOrder200Response.returnInfo) &&
+        Objects.equals(this.returnOrders, getOrder200Response.returnOrders) &&
         Objects.equals(this.shipments, getOrder200Response.shipments);
   }
 
@@ -851,7 +993,7 @@ public class GetOrder200Response {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, orderNumber, hashCodeNullable(externalId), hashCodeNullable(customerName), hashCodeNullable(customerEmail), hashCodeNullable(shippingAddress), orderLines, hashCodeNullable(subtotalAmount), hashCodeNullable(totalAmount), hashCodeNullable(currency), status, hashCodeNullable(shippingRuleId), hashCodeNullable(notes), hashCodeNullable(externalData), orderChannelId, orgId, createdAt, updatedAt, orderChannel, hashCodeNullable(shippingRule), shipments);
+    return Objects.hash(id, orderNumber, hashCodeNullable(externalId), hashCodeNullable(customerName), hashCodeNullable(customerEmail), hashCodeNullable(shippingAddress), orderLines, hashCodeNullable(subtotalAmount), hashCodeNullable(totalAmount), hashCodeNullable(currency), status, type, hashCodeNullable(shippingRuleId), hashCodeNullable(notes), hashCodeNullable(externalData), orderChannelId, orgId, createdAt, updatedAt, orderChannel, hashCodeNullable(shippingRule), hashCodeNullable(returnInfo), returnOrders, shipments);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -876,6 +1018,7 @@ public class GetOrder200Response {
     sb.append("    totalAmount: ").append(toIndentedString(totalAmount)).append("\n");
     sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    shippingRuleId: ").append(toIndentedString(shippingRuleId)).append("\n");
     sb.append("    notes: ").append(toIndentedString(notes)).append("\n");
     sb.append("    externalData: ").append(toIndentedString(externalData)).append("\n");
@@ -885,6 +1028,8 @@ public class GetOrder200Response {
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
     sb.append("    orderChannel: ").append(toIndentedString(orderChannel)).append("\n");
     sb.append("    shippingRule: ").append(toIndentedString(shippingRule)).append("\n");
+    sb.append("    returnInfo: ").append(toIndentedString(returnInfo)).append("\n");
+    sb.append("    returnOrders: ").append(toIndentedString(returnOrders)).append("\n");
     sb.append("    shipments: ").append(toIndentedString(shipments)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -990,6 +1135,11 @@ public class GetOrder200Response {
       joiner.add(String.format(java.util.Locale.ROOT, "%sstatus%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getStatus()))));
     }
 
+    // add `type` to the URL query string
+    if (getType() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%stype%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getType()))));
+    }
+
     // add `shippingRuleId` to the URL query string
     if (getShippingRuleId() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%sshippingRuleId%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getShippingRuleId()))));
@@ -1037,6 +1187,21 @@ public class GetOrder200Response {
     // add `shippingRule` to the URL query string
     if (getShippingRule() != null) {
       joiner.add(getShippingRule().toUrlQueryString(prefix + "shippingRule" + suffix));
+    }
+
+    // add `returnInfo` to the URL query string
+    if (getReturnInfo() != null) {
+      joiner.add(getReturnInfo().toUrlQueryString(prefix + "returnInfo" + suffix));
+    }
+
+    // add `returnOrders` to the URL query string
+    if (getReturnOrders() != null) {
+      for (int i = 0; i < getReturnOrders().size(); i++) {
+        if (getReturnOrders().get(i) != null) {
+          joiner.add(getReturnOrders().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sreturnOrders%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
+        }
+      }
     }
 
     // add `shipments` to the URL query string

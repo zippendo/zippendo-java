@@ -76,7 +76,19 @@ public class CreateOrgWebhookRequest {
     
     ORDER_CANCELLED(String.valueOf("order.cancelled")),
     
-    TRACKING_UPDATED(String.valueOf("tracking.updated"));
+    TRACKING_UPDATED(String.valueOf("tracking.updated")),
+    
+    RETURN_CREATED(String.valueOf("return.created")),
+    
+    RETURN_APPROVED(String.valueOf("return.approved")),
+    
+    RETURN_REJECTED(String.valueOf("return.rejected")),
+    
+    RETURN_RECEIVED(String.valueOf("return.received")),
+    
+    RETURN_REFUNDED(String.valueOf("return.refunded")),
+    
+    RETURN_REFUND_DUE(String.valueOf("return.refund_due"));
 
     private String value;
 

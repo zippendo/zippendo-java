@@ -28,6 +28,12 @@
 | ORDER_UPDATED | &quot;order.updated&quot; |
 | ORDER_CANCELLED | &quot;order.cancelled&quot; |
 | TRACKING_UPDATED | &quot;tracking.updated&quot; |
+| RETURN_CREATED | &quot;return.created&quot; |
+| RETURN_APPROVED | &quot;return.approved&quot; |
+| RETURN_REJECTED | &quot;return.rejected&quot; |
+| RETURN_RECEIVED | &quot;return.received&quot; |
+| RETURN_REFUNDED | &quot;return.refunded&quot; |
+| RETURN_REFUND_DUE | &quot;return.refund_due&quot; |
 
 
 

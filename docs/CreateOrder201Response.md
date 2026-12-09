@@ -18,6 +18,7 @@
 |**totalAmount** | **BigDecimal** | Order grand total. |  [optional] |
 |**currency** | **String** | ISO 4217 currency code. |  [optional] |
 |**status** | [**StatusEnum**](#StatusEnum) | Order fulfillment status derived from its shipments. |  |
+|**type** | [**TypeEnum**](#TypeEnum) | Whether the order is a sale or a return of one. |  [optional] |
 |**shippingRuleId** | **String** | ID of the applied shipping rule. |  [optional] |
 |**notes** | **String** | Free-form internal notes. |  [optional] |
 |**externalData** | **Map&lt;String, Object&gt;** | Raw platform-specific payload for reference. |  [optional] |
@@ -38,6 +39,15 @@
 | FULFILLED | &quot;fulfilled&quot; |
 | ERROR | &quot;error&quot; |
 | CANCELLED | &quot;cancelled&quot; |
+
+
+
+## Enum: TypeEnum
+
+| Name | Value |
+|---- | -----|
+| SALE | &quot;sale&quot; |
+| RETURN | &quot;return&quot; |
 
 
 

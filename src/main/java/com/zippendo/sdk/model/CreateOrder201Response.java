@@ -55,6 +55,7 @@ import com.zippendo.sdk.ApiClient;
   CreateOrder201Response.JSON_PROPERTY_TOTAL_AMOUNT,
   CreateOrder201Response.JSON_PROPERTY_CURRENCY,
   CreateOrder201Response.JSON_PROPERTY_STATUS,
+  CreateOrder201Response.JSON_PROPERTY_TYPE,
   CreateOrder201Response.JSON_PROPERTY_SHIPPING_RULE_ID,
   CreateOrder201Response.JSON_PROPERTY_NOTES,
   CreateOrder201Response.JSON_PROPERTY_EXTERNAL_DATA,
@@ -144,6 +145,45 @@ public class CreateOrder201Response {
   public static final String JSON_PROPERTY_STATUS = "status";
   @javax.annotation.Nonnull
   private StatusEnum status;
+
+  /**
+   * Whether the order is a sale or a return of one.
+   */
+  public enum TypeEnum {
+    SALE(String.valueOf("sale")),
+    
+    RETURN(String.valueOf("return"));
+
+    private String value;
+
+    TypeEnum(String value) {
+      this.value = value;
+    }
+
+    @JsonValue
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    @JsonCreator
+    public static TypeEnum fromValue(String value) {
+      for (TypeEnum b : TypeEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+  }
+
+  public static final String JSON_PROPERTY_TYPE = "type";
+  @javax.annotation.Nullable
+  private TypeEnum type;
 
   public static final String JSON_PROPERTY_SHIPPING_RULE_ID = "shippingRuleId";
   private JsonNullable<String> shippingRuleId = JsonNullable.<String>undefined();
@@ -501,6 +541,30 @@ public class CreateOrder201Response {
   }
 
 
+  public CreateOrder201Response type(@javax.annotation.Nullable TypeEnum type) {
+    this.type = type;
+    return this;
+  }
+
+  /**
+   * Whether the order is a sale or a return of one.
+   * @return type
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public TypeEnum getType() {
+    return type;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setType(@javax.annotation.Nullable TypeEnum type) {
+    this.type = type;
+  }
+
+
   public CreateOrder201Response shippingRuleId(@javax.annotation.Nullable String shippingRuleId) {
     this.shippingRuleId = JsonNullable.<String>of(shippingRuleId);
     return this;
@@ -728,6 +792,7 @@ public class CreateOrder201Response {
         equalsNullable(this.totalAmount, createOrder201Response.totalAmount) &&
         equalsNullable(this.currency, createOrder201Response.currency) &&
         Objects.equals(this.status, createOrder201Response.status) &&
+        Objects.equals(this.type, createOrder201Response.type) &&
         equalsNullable(this.shippingRuleId, createOrder201Response.shippingRuleId) &&
         equalsNullable(this.notes, createOrder201Response.notes) &&
         equalsNullable(this.externalData, createOrder201Response.externalData) &&
@@ -743,7 +808,7 @@ public class CreateOrder201Response {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, orderNumber, hashCodeNullable(externalId), hashCodeNullable(customerName), hashCodeNullable(customerEmail), hashCodeNullable(shippingAddress), orderLines, hashCodeNullable(subtotalAmount), hashCodeNullable(totalAmount), hashCodeNullable(currency), status, hashCodeNullable(shippingRuleId), hashCodeNullable(notes), hashCodeNullable(externalData), orderChannelId, orgId, createdAt, updatedAt);
+    return Objects.hash(id, orderNumber, hashCodeNullable(externalId), hashCodeNullable(customerName), hashCodeNullable(customerEmail), hashCodeNullable(shippingAddress), orderLines, hashCodeNullable(subtotalAmount), hashCodeNullable(totalAmount), hashCodeNullable(currency), status, type, hashCodeNullable(shippingRuleId), hashCodeNullable(notes), hashCodeNullable(externalData), orderChannelId, orgId, createdAt, updatedAt);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -768,6 +833,7 @@ public class CreateOrder201Response {
     sb.append("    totalAmount: ").append(toIndentedString(totalAmount)).append("\n");
     sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    shippingRuleId: ").append(toIndentedString(shippingRuleId)).append("\n");
     sb.append("    notes: ").append(toIndentedString(notes)).append("\n");
     sb.append("    externalData: ").append(toIndentedString(externalData)).append("\n");
@@ -877,6 +943,11 @@ public class CreateOrder201Response {
     // add `status` to the URL query string
     if (getStatus() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%sstatus%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getStatus()))));
+    }
+
+    // add `type` to the URL query string
+    if (getType() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%stype%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getType()))));
     }
 
     // add `shippingRuleId` to the URL query string

@@ -12,6 +12,7 @@
 |**customerName** | **String** | Customer full name. |  [optional] |
 |**customerEmail** | **String** | Customer email address. |  [optional] |
 |**status** | [**StatusEnum**](#StatusEnum) | Order fulfillment status derived from its shipments. |  |
+|**type** | [**TypeEnum**](#TypeEnum) | Whether the order is a sale or a return of one. |  [optional] |
 |**brandId** | **String** | Brand this record belongs to, or null when it is organization-wide |  |
 |**subtotalAmount** | **BigDecimal** | Order subtotal before shipping and tax. |  [optional] |
 |**totalAmount** | **BigDecimal** | Order grand total. |  [optional] |
@@ -36,6 +37,15 @@
 | FULFILLED | &quot;fulfilled&quot; |
 | ERROR | &quot;error&quot; |
 | CANCELLED | &quot;cancelled&quot; |
+
+
+
+## Enum: TypeEnum
+
+| Name | Value |
+|---- | -----|
+| SALE | &quot;sale&quot; |
+| RETURN | &quot;return&quot; |
 
 
 

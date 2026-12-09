@@ -94,6 +94,12 @@ docs/GetBillingUsage200ResponseShipments.md
 docs/GetBillingUsage200ResponseZippyCredits.md
 docs/GetOrder200Response.md
 docs/GetOrder200ResponseOrderLinesInner.md
+docs/GetOrder200ResponseReturnInfo.md
+docs/GetOrder200ResponseReturnInfoFee.md
+docs/GetOrder200ResponseReturnInfoLinesInner.md
+docs/GetOrder200ResponseReturnInfoOriginalOrder.md
+docs/GetOrder200ResponseReturnInfoRefund.md
+docs/GetOrder200ResponseReturnOrdersInner.md
 docs/GetOrder200ResponseShipmentsInner.md
 docs/GetOrder200ResponseShipmentsInnerParcelsInner.md
 docs/GetOrder200ResponseShipmentsInnerParcelsInnerOrderLinesInner.md
@@ -324,6 +330,12 @@ src/main/java/com/zippendo/sdk/model/GetBillingUsage200ResponseShipments.java
 src/main/java/com/zippendo/sdk/model/GetBillingUsage200ResponseZippyCredits.java
 src/main/java/com/zippendo/sdk/model/GetOrder200Response.java
 src/main/java/com/zippendo/sdk/model/GetOrder200ResponseOrderLinesInner.java
+src/main/java/com/zippendo/sdk/model/GetOrder200ResponseReturnInfo.java
+src/main/java/com/zippendo/sdk/model/GetOrder200ResponseReturnInfoFee.java
+src/main/java/com/zippendo/sdk/model/GetOrder200ResponseReturnInfoLinesInner.java
+src/main/java/com/zippendo/sdk/model/GetOrder200ResponseReturnInfoOriginalOrder.java
+src/main/java/com/zippendo/sdk/model/GetOrder200ResponseReturnInfoRefund.java
+src/main/java/com/zippendo/sdk/model/GetOrder200ResponseReturnOrdersInner.java
 src/main/java/com/zippendo/sdk/model/GetOrder200ResponseShipmentsInner.java
 src/main/java/com/zippendo/sdk/model/GetOrder200ResponseShipmentsInnerParcelsInner.java
 src/main/java/com/zippendo/sdk/model/GetOrder200ResponseShipmentsInnerParcelsInnerOrderLinesInner.java

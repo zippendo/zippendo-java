@@ -2882,8 +2882,9 @@ paths:
       - application/json
   /orgs/{orgId}/carriers/{carrierId}:
     delete:
-      description: Disconnects a carrier from the organization. A carrier that has
-        pickups cannot be disconnected.
+      description: "Disconnects a carrier from the organization. A carrier that has\
+        \ pickups cannot be disconnected, nor one a return method books with while\
+        \ a return made with that method waits for approval or for its return shipment."
       operationId: disconnectCarrier
       parameters:
       - description: Organization ID
@@ -3581,7 +3582,9 @@ paths:
       - application/json
   /orgs/{orgId}/shipping-rules/{ruleId}:
     delete:
-      description: Deletes a shipping rule belonging to the organization.
+      description: Deletes a shipping rule belonging to the organization. Returns
+        409 while a return made with a return method that books with this rule waits
+        for approval or for its return shipment.
       operationId: deleteShippingRule
       parameters:
       - description: Organization ID
@@ -3616,6 +3619,12 @@ paths:
                 $ref: "#/components/schemas/listApiTokens_401_response"
           description: Default Response
         "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/listApiTokens_401_response"
+          description: Default Response
+        "409":
           content:
             application/json:
               schema:
@@ -5274,8 +5283,9 @@ paths:
       description: "Create and auto-send a return shipment from a dispatched outbound\
         \ shipment with swapped sender/receiver. Requires a configured return shipping\
         \ rule. The return is returned with the outcome of sending it: `dispatched`,\
-        \ or `error` with the carrier's reasons in `errors`. Returns 409 while a return\
-        \ for the same shipment is already being created."
+        \ or `error` with the carrier's reasons in `errors`. Returns 400 when items\
+        \ of the shipment are already on a return order, and 409 while a return for\
+        \ the same shipment or order is already being created."
       operationId: createReturnShipment
       parameters:
       - description: Organization identifier.
@@ -5522,6 +5532,18 @@ paths:
           - error
           - cancelled
           example: processing
+          type: string
+        style: form
+      - description: List sales or returns; sales when omitted.
+        explode: true
+        in: query
+        name: type
+        required: false
+        schema:
+          enum:
+          - sale
+          - return
+          example: sale
           type: string
         style: form
       - description: Filter by order channel ID.
@@ -8052,6 +8074,33 @@ components:
           - FILTER_INVALID
           - SAVED_VIEW_NOT_FOUND
           - SAVED_VIEW_LIMIT_REACHED
+          - RETURN_PORTAL_NOT_FOUND
+          - RETURN_PORTAL_EXISTS
+          - RETURN_PORTAL_SLUG_TAKEN
+          - RETURN_PORTAL_IN_USE
+          - RETURN_PORTAL_DOMAIN_INVALID
+          - RETURN_PORTAL_DOMAIN_TAKEN
+          - RETURN_PORTAL_DOMAINS_UNAVAILABLE
+          - RETURN_PORTAL_DOMAIN_PROVIDER_ERROR
+          - RETURN_REASON_NOT_FOUND
+          - RETURN_METHOD_NOT_FOUND
+          - RETURN_METHOD_UNAVAILABLE
+          - RETURN_METHOD_IN_USE
+          - RETURN_ORDER_NOT_FOUND
+          - RETURN_WINDOW_EXPIRED
+          - RETURN_NOT_ELIGIBLE
+          - RETURN_LOOKUP_FAILED
+          - RETURN_ORDER_NOT_SHIPPED
+          - RETURN_ORDER_FULLY_RETURNED
+          - RETURN_SESSION_EXPIRED
+          - RETURN_DETAILS_REQUIRED
+          - RETURN_PHOTO_LIMIT_REACHED
+          - RETURN_NOT_PENDING
+          - RETURN_APPROVAL_NOT_ATTEMPTED
+          - RETURN_NOT_RECEIVABLE
+          - RETURN_NOT_REFUNDABLE
+          - RETURN_REFUND_FAILED
+          - RETURN_REFUND_IN_PROGRESS
           - ADMIN_FORBIDDEN
           - JOB_HANDLER_NOT_REGISTERED
           - JOB_QUEUE_NOT_CONFIGURED
@@ -15439,6 +15488,33 @@ components:
           - FILTER_INVALID
           - SAVED_VIEW_NOT_FOUND
           - SAVED_VIEW_LIMIT_REACHED
+          - RETURN_PORTAL_NOT_FOUND
+          - RETURN_PORTAL_EXISTS
+          - RETURN_PORTAL_SLUG_TAKEN
+          - RETURN_PORTAL_IN_USE
+          - RETURN_PORTAL_DOMAIN_INVALID
+          - RETURN_PORTAL_DOMAIN_TAKEN
+          - RETURN_PORTAL_DOMAINS_UNAVAILABLE
+          - RETURN_PORTAL_DOMAIN_PROVIDER_ERROR
+          - RETURN_REASON_NOT_FOUND
+          - RETURN_METHOD_NOT_FOUND
+          - RETURN_METHOD_UNAVAILABLE
+          - RETURN_METHOD_IN_USE
+          - RETURN_ORDER_NOT_FOUND
+          - RETURN_WINDOW_EXPIRED
+          - RETURN_NOT_ELIGIBLE
+          - RETURN_LOOKUP_FAILED
+          - RETURN_ORDER_NOT_SHIPPED
+          - RETURN_ORDER_FULLY_RETURNED
+          - RETURN_SESSION_EXPIRED
+          - RETURN_DETAILS_REQUIRED
+          - RETURN_PHOTO_LIMIT_REACHED
+          - RETURN_NOT_PENDING
+          - RETURN_APPROVAL_NOT_ATTEMPTED
+          - RETURN_NOT_RECEIVABLE
+          - RETURN_NOT_REFUNDABLE
+          - RETURN_REFUND_FAILED
+          - RETURN_REFUND_IN_PROGRESS
           - ADMIN_FORBIDDEN
           - JOB_HANDLER_NOT_REGISTERED
           - JOB_QUEUE_NOT_CONFIGURED
@@ -15717,6 +15793,33 @@ components:
           - FILTER_INVALID
           - SAVED_VIEW_NOT_FOUND
           - SAVED_VIEW_LIMIT_REACHED
+          - RETURN_PORTAL_NOT_FOUND
+          - RETURN_PORTAL_EXISTS
+          - RETURN_PORTAL_SLUG_TAKEN
+          - RETURN_PORTAL_IN_USE
+          - RETURN_PORTAL_DOMAIN_INVALID
+          - RETURN_PORTAL_DOMAIN_TAKEN
+          - RETURN_PORTAL_DOMAINS_UNAVAILABLE
+          - RETURN_PORTAL_DOMAIN_PROVIDER_ERROR
+          - RETURN_REASON_NOT_FOUND
+          - RETURN_METHOD_NOT_FOUND
+          - RETURN_METHOD_UNAVAILABLE
+          - RETURN_METHOD_IN_USE
+          - RETURN_ORDER_NOT_FOUND
+          - RETURN_WINDOW_EXPIRED
+          - RETURN_NOT_ELIGIBLE
+          - RETURN_LOOKUP_FAILED
+          - RETURN_ORDER_NOT_SHIPPED
+          - RETURN_ORDER_FULLY_RETURNED
+          - RETURN_SESSION_EXPIRED
+          - RETURN_DETAILS_REQUIRED
+          - RETURN_PHOTO_LIMIT_REACHED
+          - RETURN_NOT_PENDING
+          - RETURN_APPROVAL_NOT_ATTEMPTED
+          - RETURN_NOT_RECEIVABLE
+          - RETURN_NOT_REFUNDABLE
+          - RETURN_REFUND_FAILED
+          - RETURN_REFUND_IN_PROGRESS
           - ADMIN_FORBIDDEN
           - JOB_HANDLER_NOT_REGISTERED
           - JOB_QUEUE_NOT_CONFIGURED
@@ -17524,6 +17627,7 @@ components:
         customerName: Anna Jensen
         customerEmail: anna@example.dk
         status: processing
+        type: sale
         brandId: brnd_8f3kd92ld0
         subtotalAmount: 998
         totalAmount: 1047
@@ -17572,6 +17676,13 @@ components:
           - error
           - cancelled
           example: processing
+          type: string
+        type:
+          description: Whether the order is a sale or a return of one.
+          enum:
+          - sale
+          - return
+          example: sale
           type: string
         brandId:
           description: "Brand this record belongs to, or null when it is organization-wide"
@@ -17651,6 +17762,7 @@ components:
           customerName: Anna Jensen
           customerEmail: anna@example.dk
           status: processing
+          type: sale
           brandId: brnd_8f3kd92ld0
           subtotalAmount: 998
           totalAmount: 1047
@@ -17675,6 +17787,7 @@ components:
           customerName: Anna Jensen
           customerEmail: anna@example.dk
           status: processing
+          type: sale
           brandId: brnd_8f3kd92ld0
           subtotalAmount: 998
           totalAmount: 1047
@@ -18308,6 +18421,7 @@ components:
         totalAmount: 1047
         currency: DKK
         status: processing
+        type: sale
         shippingRuleId: clz9k2f0a0002abcd5678ijkl
         notes: Leave at front desk
         externalData:
@@ -18372,6 +18486,13 @@ components:
           - error
           - cancelled
           example: processing
+          type: string
+        type:
+          description: Whether the order is a sale or a return of one.
+          enum:
+          - sale
+          - return
+          example: sale
           type: string
         shippingRuleId:
           description: ID of the applied shipping rule.
@@ -18648,6 +18769,375 @@ components:
       - name
       - productId
       - services
+      type: object
+    getOrder_200_response_returnInfo_originalOrder:
+      additionalProperties: false
+      description: The sale this order returns; null once that sale is deleted.
+      example:
+        orderId: clz9k2f0a0003abcd9012mnop
+        orderNumber: "#1042"
+      nullable: true
+      properties:
+        orderId:
+          description: The sale's order ID.
+          example: clz9k2f0a0003abcd9012mnop
+          type: string
+        orderNumber:
+          description: The sale's order number.
+          example: "#1042"
+          type: string
+      required:
+      - orderId
+      - orderNumber
+      type: object
+    getOrder_200_response_returnInfo_fee:
+      additionalProperties: false
+      description: The return fee; null when there is none.
+      example:
+        amount: 39
+        currency: DKK
+      nullable: true
+      properties:
+        amount:
+          description: Return fee taken off the refund.
+          example: 39
+          type: number
+        currency:
+          description: Currency of the fee.
+          example: DKK
+          nullable: true
+          type: string
+      required:
+      - amount
+      - currency
+      type: object
+    getOrder_200_response_returnInfo_refund:
+      additionalProperties: false
+      description: The refund's details.
+      example:
+        amount: 759
+        currency: DKK
+        externalId: "952271012"
+        refundedAt: 2026-06-26T10:00:00.000Z
+        error: shop_unreachable
+      properties:
+        amount:
+          description: Amount refunded.
+          example: 759
+          nullable: true
+          type: number
+        currency:
+          description: Currency of the refund.
+          example: DKK
+          nullable: true
+          type: string
+        externalId:
+          description: The shop's refund id; null when recorded only.
+          example: "952271012"
+          nullable: true
+          type: string
+        refundedAt:
+          description: When it was refunded (ISO 8601).
+          example: 2026-06-26T10:00:00.000Z
+          nullable: true
+          type: string
+        error:
+          description: "Why the last refund attempt failed, as a code."
+          example: shop_unreachable
+          nullable: true
+          type: string
+      required:
+      - amount
+      - currency
+      - error
+      - externalId
+      - refundedAt
+      type: object
+    getOrder_200_response_returnInfo_lines_inner:
+      additionalProperties: false
+      example:
+        orderLineId: clz9k2f0a0031abcdretline1
+        returnOfOrderLineId: clz9k2f0a0020abcdline0001
+        reasonId: clz9k2f0a0011abcdreason1
+        comment: Too small.
+        condition: restock
+        photoIds:
+        - clz9k2f0a0040abcdphoto001
+      properties:
+        orderLineId:
+          description: Line on the return order.
+          example: clz9k2f0a0031abcdretline1
+          type: string
+        returnOfOrderLineId:
+          description: The sale's line it returns.
+          example: clz9k2f0a0020abcdline0001
+          nullable: true
+          type: string
+        reasonId:
+          description: Return reason.
+          example: clz9k2f0a0011abcdreason1
+          nullable: true
+          type: string
+        comment:
+          description: What the customer wrote.
+          example: Too small.
+          nullable: true
+          type: string
+        condition:
+          description: Condition the returned item arrived in.
+          enum:
+          - restock
+          - damaged
+          - missing
+          example: restock
+          nullable: true
+          type: string
+        photoIds:
+          description: "IDs of the photos the customer attached to this line, oldest\
+            \ first."
+          example:
+          - clz9k2f0a0040abcdphoto001
+          items:
+            type: string
+          type: array
+      required:
+      - comment
+      - condition
+      - orderLineId
+      - reasonId
+      - returnOfOrderLineId
+      type: object
+    getOrder_200_response_returnInfo:
+      additionalProperties: false
+      description: "Return facts, on a return order only."
+      example:
+        originalOrder:
+          orderId: clz9k2f0a0003abcd9012mnop
+          orderNumber: "#1042"
+        approvalStatus: not_required
+        refundStatus: not_refunded
+        fee:
+          amount: 39
+          currency: DKK
+        refund:
+          amount: 759
+          currency: DKK
+          externalId: "952271012"
+          refundedAt: 2026-06-26T10:00:00.000Z
+          error: shop_unreachable
+        sendYourself: false
+        customerTrackingNumber: "00370712345678901234"
+        decidedAt: 2026-06-22T14:30:00.000Z
+        rejectionReason: used_or_worn
+        rejectionNote: The item has been worn.
+        receivedAt: 2026-06-25T09:12:00.000Z
+        lines:
+        - orderLineId: clz9k2f0a0031abcdretline1
+          returnOfOrderLineId: clz9k2f0a0020abcdline0001
+          reasonId: clz9k2f0a0011abcdreason1
+          comment: Too small.
+          condition: restock
+          photoIds:
+          - clz9k2f0a0040abcdphoto001
+        - orderLineId: clz9k2f0a0031abcdretline1
+          returnOfOrderLineId: clz9k2f0a0020abcdline0001
+          reasonId: clz9k2f0a0011abcdreason1
+          comment: Too small.
+          condition: restock
+          photoIds:
+          - clz9k2f0a0040abcdphoto001
+      nullable: true
+      properties:
+        originalOrder:
+          $ref: "#/components/schemas/getOrder_200_response_returnInfo_originalOrder"
+        approvalStatus:
+          description: Whether the return waits for the merchant's approval.
+          enum:
+          - not_required
+          - pending
+          - approved
+          - rejected
+          example: not_required
+          type: string
+        refundStatus:
+          description: Where the refund for the return stands.
+          enum:
+          - not_refunded
+          - pending
+          - refunded
+          - failed
+          - manual
+          example: not_refunded
+          type: string
+        fee:
+          $ref: "#/components/schemas/getOrder_200_response_returnInfo_fee"
+        refund:
+          $ref: "#/components/schemas/getOrder_200_response_returnInfo_refund"
+        sendYourself:
+          description: "The customer sends it themselves, so no return label is created\
+            \ for it."
+          example: false
+          type: boolean
+        customerTrackingNumber:
+          description: The tracking number the customer added to a return they send
+            themselves.
+          example: "00370712345678901234"
+          nullable: true
+          type: string
+        decidedAt:
+          description: When it was approved or rejected (ISO 8601).
+          example: 2026-06-22T14:30:00.000Z
+          nullable: true
+          type: string
+        rejectionReason:
+          description: "Why it was rejected: used_or_worn, not_original_condition,\
+            \ missing_parts, outside_return_window, not_returnable or other. A return\
+            \ rejected before these existed may hold free text."
+          example: used_or_worn
+          nullable: true
+          type: string
+        rejectionNote:
+          description: The note sent to the customer with a rejection.
+          example: The item has been worn.
+          nullable: true
+          type: string
+        receivedAt:
+          description: When it was marked as received (ISO 8601).
+          example: 2026-06-25T09:12:00.000Z
+          nullable: true
+          type: string
+        lines:
+          description: "Why each line came back, and the condition it arrived in."
+          items:
+            $ref: "#/components/schemas/getOrder_200_response_returnInfo_lines_inner"
+          type: array
+      required:
+      - approvalStatus
+      - customerTrackingNumber
+      - decidedAt
+      - lines
+      - originalOrder
+      - receivedAt
+      - refundStatus
+      - rejectionNote
+      - rejectionReason
+      - sendYourself
+      type: object
+    getOrder_200_response_returnOrders_inner:
+      additionalProperties: false
+      example:
+        orderId: clz9k2f0a0030abcdreturn01
+        orderNumber: "#1042-R1"
+        stage: needs_approval
+        sendYourself: false
+        originalOrder:
+          orderId: clz9k2f0a0003abcd9012mnop
+          orderNumber: "#1042"
+        customerName: Mette Nielsen
+        customerEmail: mette@example.dk
+        itemCount: 2
+        reasons:
+        - Wrong size
+        totalAmount: 1298
+        currency: DKK
+        shipmentStatus: dispatched
+        createdAt: 2026-06-22T14:30:00.000Z
+        receivedAt: 2026-06-25T09:12:00.000Z
+        status: fulfilled
+      properties:
+        orderId:
+          description: The return order's ID.
+          example: clz9k2f0a0030abcdreturn01
+          type: string
+        orderNumber:
+          description: The return order's number.
+          example: "#1042-R1"
+          type: string
+        stage:
+          description: "needs_approval: waits for the merchant's decision; open: approved\
+            \ or needing no approval, not yet received; received: marked received;\
+            \ rejected: rejected."
+          enum:
+          - needs_approval
+          - open
+          - received
+          - rejected
+          example: needs_approval
+          type: string
+        sendYourself:
+          description: The customer sends it themselves.
+          example: false
+          type: boolean
+        originalOrder:
+          $ref: "#/components/schemas/getOrder_200_response_returnInfo_originalOrder"
+        customerName:
+          description: Customer name.
+          example: Mette Nielsen
+          nullable: true
+          type: string
+        customerEmail:
+          description: Customer email.
+          example: mette@example.dk
+          nullable: true
+          type: string
+        itemCount:
+          description: Units coming back.
+          example: 2
+          maximum: 9007199254740991
+          minimum: -9007199254740991
+          type: integer
+        reasons:
+          description: "The reasons given, in the portal's default language, each\
+            \ once."
+          example:
+          - Wrong size
+          items:
+            type: string
+          type: array
+        totalAmount:
+          description: What the returned items cost.
+          example: 1298
+          nullable: true
+          type: number
+        currency:
+          description: Currency of the amount.
+          example: DKK
+          nullable: true
+          type: string
+        shipmentStatus:
+          description: "Status of its first return shipment, or null without one."
+          example: dispatched
+          nullable: true
+          type: string
+        createdAt:
+          description: When the return was made (ISO 8601).
+          example: 2026-06-22T14:30:00.000Z
+          type: string
+        receivedAt:
+          description: When it was marked received (ISO 8601).
+          example: 2026-06-25T09:12:00.000Z
+          nullable: true
+          type: string
+        status:
+          description: The return order's status.
+          example: fulfilled
+          type: string
+      required:
+      - createdAt
+      - currency
+      - customerEmail
+      - customerName
+      - itemCount
+      - orderId
+      - orderNumber
+      - originalOrder
+      - reasons
+      - receivedAt
+      - sendYourself
+      - shipmentStatus
+      - stage
+      - status
+      - totalAmount
       type: object
     getOrder_200_response_shipments_inner_parcels_inner_orderLines_inner:
       additionalProperties: false
@@ -18953,6 +19443,7 @@ components:
         totalAmount: 1047
         currency: DKK
         status: processing
+        type: sale
         shippingRuleId: clz9k2f0a0002abcd5678ijkl
         notes: Leave at front desk
         externalData:
@@ -18980,6 +19471,79 @@ components:
           autoPrintDocuments: false
           labelPrinterId: prn_label_01
           documentPrinterId: prn_doc_01
+        returnInfo:
+          originalOrder:
+            orderId: clz9k2f0a0003abcd9012mnop
+            orderNumber: "#1042"
+          approvalStatus: not_required
+          refundStatus: not_refunded
+          fee:
+            amount: 39
+            currency: DKK
+          refund:
+            amount: 759
+            currency: DKK
+            externalId: "952271012"
+            refundedAt: 2026-06-26T10:00:00.000Z
+            error: shop_unreachable
+          sendYourself: false
+          customerTrackingNumber: "00370712345678901234"
+          decidedAt: 2026-06-22T14:30:00.000Z
+          rejectionReason: used_or_worn
+          rejectionNote: The item has been worn.
+          receivedAt: 2026-06-25T09:12:00.000Z
+          lines:
+          - orderLineId: clz9k2f0a0031abcdretline1
+            returnOfOrderLineId: clz9k2f0a0020abcdline0001
+            reasonId: clz9k2f0a0011abcdreason1
+            comment: Too small.
+            condition: restock
+            photoIds:
+            - clz9k2f0a0040abcdphoto001
+          - orderLineId: clz9k2f0a0031abcdretline1
+            returnOfOrderLineId: clz9k2f0a0020abcdline0001
+            reasonId: clz9k2f0a0011abcdreason1
+            comment: Too small.
+            condition: restock
+            photoIds:
+            - clz9k2f0a0040abcdphoto001
+        returnOrders:
+        - orderId: clz9k2f0a0030abcdreturn01
+          orderNumber: "#1042-R1"
+          stage: needs_approval
+          sendYourself: false
+          originalOrder:
+            orderId: clz9k2f0a0003abcd9012mnop
+            orderNumber: "#1042"
+          customerName: Mette Nielsen
+          customerEmail: mette@example.dk
+          itemCount: 2
+          reasons:
+          - Wrong size
+          totalAmount: 1298
+          currency: DKK
+          shipmentStatus: dispatched
+          createdAt: 2026-06-22T14:30:00.000Z
+          receivedAt: 2026-06-25T09:12:00.000Z
+          status: fulfilled
+        - orderId: clz9k2f0a0030abcdreturn01
+          orderNumber: "#1042-R1"
+          stage: needs_approval
+          sendYourself: false
+          originalOrder:
+            orderId: clz9k2f0a0003abcd9012mnop
+            orderNumber: "#1042"
+          customerName: Mette Nielsen
+          customerEmail: mette@example.dk
+          itemCount: 2
+          reasons:
+          - Wrong size
+          totalAmount: 1298
+          currency: DKK
+          shipmentStatus: dispatched
+          createdAt: 2026-06-22T14:30:00.000Z
+          receivedAt: 2026-06-25T09:12:00.000Z
+          status: fulfilled
         shipments:
         - id: shp_4d9e7a2f
           reference: ORDER-1042
@@ -19187,6 +19751,13 @@ components:
           - cancelled
           example: processing
           type: string
+        type:
+          description: Whether the order is a sale or a return of one.
+          enum:
+          - sale
+          - return
+          example: sale
+          type: string
         shippingRuleId:
           description: ID of the applied shipping rule.
           example: clz9k2f0a0002abcd5678ijkl
@@ -19222,6 +19793,13 @@ components:
           $ref: "#/components/schemas/listOrders_200_response_data_inner_orderChannel"
         shippingRule:
           $ref: "#/components/schemas/getOrder_200_response_shippingRule"
+        returnInfo:
+          $ref: "#/components/schemas/getOrder_200_response_returnInfo"
+        returnOrders:
+          description: Return orders made from this sale.
+          items:
+            $ref: "#/components/schemas/getOrder_200_response_returnOrders_inner"
+          type: array
         shipments:
           items:
             $ref: "#/components/schemas/getOrder_200_response_shipments_inner"
@@ -20749,6 +21327,12 @@ components:
             - order.updated
             - order.cancelled
             - tracking.updated
+            - return.created
+            - return.approved
+            - return.rejected
+            - return.received
+            - return.refunded
+            - return.refund_due
             example: shipment.created
             type: string
           minItems: 1
@@ -20878,6 +21462,12 @@ components:
             - order.updated
             - order.cancelled
             - tracking.updated
+            - return.created
+            - return.approved
+            - return.rejected
+            - return.received
+            - return.refunded
+            - return.refund_due
             example: shipment.created
             type: string
           minItems: 1

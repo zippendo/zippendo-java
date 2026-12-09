@@ -18,6 +18,7 @@
 |**totalAmount** | **BigDecimal** | Order grand total. |  [optional] |
 |**currency** | **String** | ISO 4217 currency code. |  [optional] |
 |**status** | [**StatusEnum**](#StatusEnum) | Order fulfillment status derived from its shipments. |  |
+|**type** | [**TypeEnum**](#TypeEnum) | Whether the order is a sale or a return of one. |  [optional] |
 |**shippingRuleId** | **String** | ID of the applied shipping rule. |  [optional] |
 |**notes** | **String** | Free-form internal notes. |  [optional] |
 |**externalData** | **Map&lt;String, Object&gt;** | Raw platform-specific payload for reference. |  [optional] |
@@ -27,6 +28,8 @@
 |**updatedAt** | **String** | Last update timestamp (ISO 8601). |  |
 |**orderChannel** | [**ListOrders200ResponseDataInnerOrderChannel**](ListOrders200ResponseDataInnerOrderChannel.md) |  |  |
 |**shippingRule** | [**GetOrder200ResponseShippingRule**](GetOrder200ResponseShippingRule.md) |  |  [optional] |
+|**returnInfo** | [**GetOrder200ResponseReturnInfo**](GetOrder200ResponseReturnInfo.md) |  |  [optional] |
+|**returnOrders** | [**List&lt;GetOrder200ResponseReturnOrdersInner&gt;**](GetOrder200ResponseReturnOrdersInner.md) | Return orders made from this sale. |  [optional] |
 |**shipments** | [**List&lt;GetOrder200ResponseShipmentsInner&gt;**](GetOrder200ResponseShipmentsInner.md) |  |  |
 
 
@@ -41,6 +44,15 @@
 | FULFILLED | &quot;fulfilled&quot; |
 | ERROR | &quot;error&quot; |
 | CANCELLED | &quot;cancelled&quot; |
+
+
+
+## Enum: TypeEnum
+
+| Name | Value |
+|---- | -----|
+| SALE | &quot;sale&quot; |
+| RETURN | &quot;return&quot; |
 
 
 

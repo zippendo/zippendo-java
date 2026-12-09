@@ -879,7 +879,7 @@ public class ShipmentsApi {
 
   /**
    * Create return shipment
-   * Create and auto-send a return shipment from a dispatched outbound shipment with swapped sender/receiver. Requires a configured return shipping rule. The return is returned with the outcome of sending it: &#x60;dispatched&#x60;, or &#x60;error&#x60; with the carrier&#39;s reasons in &#x60;errors&#x60;. Returns 409 while a return for the same shipment is already being created.
+   * Create and auto-send a return shipment from a dispatched outbound shipment with swapped sender/receiver. Requires a configured return shipping rule. The return is returned with the outcome of sending it: &#x60;dispatched&#x60;, or &#x60;error&#x60; with the carrier&#39;s reasons in &#x60;errors&#x60;. Returns 400 when items of the shipment are already on a return order, and 409 while a return for the same shipment or order is already being created.
    * @param apiRequest {@link APICreateReturnShipmentRequest}
    * @return CreateShipment201Response
    * @throws ApiException if fails to make API call
@@ -890,7 +890,7 @@ public class ShipmentsApi {
 
   /**
    * Create return shipment
-   * Create and auto-send a return shipment from a dispatched outbound shipment with swapped sender/receiver. Requires a configured return shipping rule. The return is returned with the outcome of sending it: &#x60;dispatched&#x60;, or &#x60;error&#x60; with the carrier&#39;s reasons in &#x60;errors&#x60;. Returns 409 while a return for the same shipment is already being created.
+   * Create and auto-send a return shipment from a dispatched outbound shipment with swapped sender/receiver. Requires a configured return shipping rule. The return is returned with the outcome of sending it: &#x60;dispatched&#x60;, or &#x60;error&#x60; with the carrier&#39;s reasons in &#x60;errors&#x60;. Returns 400 when items of the shipment are already on a return order, and 409 while a return for the same shipment or order is already being created.
    * @param apiRequest {@link APICreateReturnShipmentRequest}
    * @param headers Optional headers to include in the request
    * @return CreateShipment201Response
@@ -906,7 +906,7 @@ public class ShipmentsApi {
 
   /**
    * Create return shipment
-   * Create and auto-send a return shipment from a dispatched outbound shipment with swapped sender/receiver. Requires a configured return shipping rule. The return is returned with the outcome of sending it: &#x60;dispatched&#x60;, or &#x60;error&#x60; with the carrier&#39;s reasons in &#x60;errors&#x60;. Returns 409 while a return for the same shipment is already being created.
+   * Create and auto-send a return shipment from a dispatched outbound shipment with swapped sender/receiver. Requires a configured return shipping rule. The return is returned with the outcome of sending it: &#x60;dispatched&#x60;, or &#x60;error&#x60; with the carrier&#39;s reasons in &#x60;errors&#x60;. Returns 400 when items of the shipment are already on a return order, and 409 while a return for the same shipment or order is already being created.
    * @param apiRequest {@link APICreateReturnShipmentRequest}
    * @return ApiResponse&lt;CreateShipment201Response&gt;
    * @throws ApiException if fails to make API call
@@ -917,7 +917,7 @@ public class ShipmentsApi {
 
   /**
    * Create return shipment
-   * Create and auto-send a return shipment from a dispatched outbound shipment with swapped sender/receiver. Requires a configured return shipping rule. The return is returned with the outcome of sending it: &#x60;dispatched&#x60;, or &#x60;error&#x60; with the carrier&#39;s reasons in &#x60;errors&#x60;. Returns 409 while a return for the same shipment is already being created.
+   * Create and auto-send a return shipment from a dispatched outbound shipment with swapped sender/receiver. Requires a configured return shipping rule. The return is returned with the outcome of sending it: &#x60;dispatched&#x60;, or &#x60;error&#x60; with the carrier&#39;s reasons in &#x60;errors&#x60;. Returns 400 when items of the shipment are already on a return order, and 409 while a return for the same shipment or order is already being created.
    * @param apiRequest {@link APICreateReturnShipmentRequest}
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;CreateShipment201Response&gt;
@@ -931,7 +931,7 @@ public class ShipmentsApi {
 
   /**
    * Create return shipment
-   * Create and auto-send a return shipment from a dispatched outbound shipment with swapped sender/receiver. Requires a configured return shipping rule. The return is returned with the outcome of sending it: &#x60;dispatched&#x60;, or &#x60;error&#x60; with the carrier&#39;s reasons in &#x60;errors&#x60;. Returns 409 while a return for the same shipment is already being created.
+   * Create and auto-send a return shipment from a dispatched outbound shipment with swapped sender/receiver. Requires a configured return shipping rule. The return is returned with the outcome of sending it: &#x60;dispatched&#x60;, or &#x60;error&#x60; with the carrier&#39;s reasons in &#x60;errors&#x60;. Returns 400 when items of the shipment are already on a return order, and 409 while a return for the same shipment or order is already being created.
    * @param orgId Organization identifier. (required)
    * @param shipmentId Shipment identifier. (required)
    * @return CreateShipment201Response
@@ -943,7 +943,7 @@ public class ShipmentsApi {
 
   /**
    * Create return shipment
-   * Create and auto-send a return shipment from a dispatched outbound shipment with swapped sender/receiver. Requires a configured return shipping rule. The return is returned with the outcome of sending it: &#x60;dispatched&#x60;, or &#x60;error&#x60; with the carrier&#39;s reasons in &#x60;errors&#x60;. Returns 409 while a return for the same shipment is already being created.
+   * Create and auto-send a return shipment from a dispatched outbound shipment with swapped sender/receiver. Requires a configured return shipping rule. The return is returned with the outcome of sending it: &#x60;dispatched&#x60;, or &#x60;error&#x60; with the carrier&#39;s reasons in &#x60;errors&#x60;. Returns 400 when items of the shipment are already on a return order, and 409 while a return for the same shipment or order is already being created.
    * @param orgId Organization identifier. (required)
    * @param shipmentId Shipment identifier. (required)
    * @param headers Optional headers to include in the request
@@ -957,7 +957,7 @@ public class ShipmentsApi {
 
   /**
    * Create return shipment
-   * Create and auto-send a return shipment from a dispatched outbound shipment with swapped sender/receiver. Requires a configured return shipping rule. The return is returned with the outcome of sending it: &#x60;dispatched&#x60;, or &#x60;error&#x60; with the carrier&#39;s reasons in &#x60;errors&#x60;. Returns 409 while a return for the same shipment is already being created.
+   * Create and auto-send a return shipment from a dispatched outbound shipment with swapped sender/receiver. Requires a configured return shipping rule. The return is returned with the outcome of sending it: &#x60;dispatched&#x60;, or &#x60;error&#x60; with the carrier&#39;s reasons in &#x60;errors&#x60;. Returns 400 when items of the shipment are already on a return order, and 409 while a return for the same shipment or order is already being created.
    * @param orgId Organization identifier. (required)
    * @param shipmentId Shipment identifier. (required)
    * @return ApiResponse&lt;CreateShipment201Response&gt;
@@ -969,7 +969,7 @@ public class ShipmentsApi {
 
   /**
    * Create return shipment
-   * Create and auto-send a return shipment from a dispatched outbound shipment with swapped sender/receiver. Requires a configured return shipping rule. The return is returned with the outcome of sending it: &#x60;dispatched&#x60;, or &#x60;error&#x60; with the carrier&#39;s reasons in &#x60;errors&#x60;. Returns 409 while a return for the same shipment is already being created.
+   * Create and auto-send a return shipment from a dispatched outbound shipment with swapped sender/receiver. Requires a configured return shipping rule. The return is returned with the outcome of sending it: &#x60;dispatched&#x60;, or &#x60;error&#x60; with the carrier&#39;s reasons in &#x60;errors&#x60;. Returns 400 when items of the shipment are already on a return order, and 409 while a return for the same shipment or order is already being created.
    * @param orgId Organization identifier. (required)
    * @param shipmentId Shipment identifier. (required)
    * @param headers Optional headers to include in the request

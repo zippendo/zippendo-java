@@ -872,12 +872,14 @@ public class OrdersApi {
     @javax.annotation.Nullable
     String status = apiRequest.status();
     @javax.annotation.Nullable
+    String type = apiRequest.type();
+    @javax.annotation.Nullable
     String orderChannelId = apiRequest.orderChannelId();
     @javax.annotation.Nullable
     String search = apiRequest.search();
     @javax.annotation.Nullable
     String filter = apiRequest.filter();
-    return listOrders(orgId, page, limit, brandId, brandScope, status, orderChannelId, search, filter, headers);
+    return listOrders(orgId, page, limit, brandId, brandScope, status, type, orderChannelId, search, filter, headers);
   }
 
   /**
@@ -906,10 +908,11 @@ public class OrdersApi {
     String brandId = apiRequest.brandId();
     String brandScope = apiRequest.brandScope();
     String status = apiRequest.status();
+    String type = apiRequest.type();
     String orderChannelId = apiRequest.orderChannelId();
     String search = apiRequest.search();
     String filter = apiRequest.filter();
-    return listOrdersWithHttpInfo(orgId, page, limit, brandId, brandScope, status, orderChannelId, search, filter, headers);
+    return listOrdersWithHttpInfo(orgId, page, limit, brandId, brandScope, status, type, orderChannelId, search, filter, headers);
   }
 
   /**
@@ -921,14 +924,15 @@ public class OrdersApi {
    * @param brandId Filter by brand. Pass a brand ID, or \&quot;none\&quot; for records not assigned to any brand. (optional)
    * @param brandScope How the brand context narrows this list: \&quot;own\&quot; returns only rows assigned to the current brand (requires a brand session, a brand-bound token, or the X-Zippendo-Brand header), \&quot;shared\&quot; returns only unassigned organization-wide rows, \&quot;both\&quot; (default) returns both. The X-Zippendo-Brand-Scope header supplies a default when the parameter is omitted. For strictly brand-owned records (orders, shipments), a brand-scoped request combined with \&quot;shared\&quot; returns no rows, since those records are never visible organization-wide from within a brand context. (optional)
    * @param status Order fulfillment status derived from its shipments. (optional)
+   * @param type List sales or returns; sales when omitted. (optional)
    * @param orderChannelId Filter by order channel ID. (optional)
    * @param search Search by order number or customer name/email. (optional)
    * @param filter Advanced filter as a JSON-encoded definition: a &#x60;conjunction&#x60; (&#x60;and&#x60;/&#x60;or&#x60;) over &#x60;conditions&#x60;, each &#x60;{ id, field, operator, value }&#x60; or a nested group. Fields and operators per list are documented under Filtering lists in the API overview. An invalid filter returns 400 &#x60;FILTER_INVALID&#x60;. (optional)
    * @return ListOrders200Response
    * @throws ApiException if fails to make API call
    */
-  public ListOrders200Response listOrders(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String brandId, @javax.annotation.Nullable String brandScope, @javax.annotation.Nullable String status, @javax.annotation.Nullable String orderChannelId, @javax.annotation.Nullable String search, @javax.annotation.Nullable String filter) throws ApiException {
-    return listOrders(orgId, page, limit, brandId, brandScope, status, orderChannelId, search, filter, null);
+  public ListOrders200Response listOrders(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String brandId, @javax.annotation.Nullable String brandScope, @javax.annotation.Nullable String status, @javax.annotation.Nullable String type, @javax.annotation.Nullable String orderChannelId, @javax.annotation.Nullable String search, @javax.annotation.Nullable String filter) throws ApiException {
+    return listOrders(orgId, page, limit, brandId, brandScope, status, type, orderChannelId, search, filter, null);
   }
 
   /**
@@ -940,6 +944,7 @@ public class OrdersApi {
    * @param brandId Filter by brand. Pass a brand ID, or \&quot;none\&quot; for records not assigned to any brand. (optional)
    * @param brandScope How the brand context narrows this list: \&quot;own\&quot; returns only rows assigned to the current brand (requires a brand session, a brand-bound token, or the X-Zippendo-Brand header), \&quot;shared\&quot; returns only unassigned organization-wide rows, \&quot;both\&quot; (default) returns both. The X-Zippendo-Brand-Scope header supplies a default when the parameter is omitted. For strictly brand-owned records (orders, shipments), a brand-scoped request combined with \&quot;shared\&quot; returns no rows, since those records are never visible organization-wide from within a brand context. (optional)
    * @param status Order fulfillment status derived from its shipments. (optional)
+   * @param type List sales or returns; sales when omitted. (optional)
    * @param orderChannelId Filter by order channel ID. (optional)
    * @param search Search by order number or customer name/email. (optional)
    * @param filter Advanced filter as a JSON-encoded definition: a &#x60;conjunction&#x60; (&#x60;and&#x60;/&#x60;or&#x60;) over &#x60;conditions&#x60;, each &#x60;{ id, field, operator, value }&#x60; or a nested group. Fields and operators per list are documented under Filtering lists in the API overview. An invalid filter returns 400 &#x60;FILTER_INVALID&#x60;. (optional)
@@ -947,8 +952,8 @@ public class OrdersApi {
    * @return ListOrders200Response
    * @throws ApiException if fails to make API call
    */
-  public ListOrders200Response listOrders(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String brandId, @javax.annotation.Nullable String brandScope, @javax.annotation.Nullable String status, @javax.annotation.Nullable String orderChannelId, @javax.annotation.Nullable String search, @javax.annotation.Nullable String filter, Map<String, String> headers) throws ApiException {
-    ApiResponse<ListOrders200Response> localVarResponse = listOrdersWithHttpInfo(orgId, page, limit, brandId, brandScope, status, orderChannelId, search, filter, headers);
+  public ListOrders200Response listOrders(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String brandId, @javax.annotation.Nullable String brandScope, @javax.annotation.Nullable String status, @javax.annotation.Nullable String type, @javax.annotation.Nullable String orderChannelId, @javax.annotation.Nullable String search, @javax.annotation.Nullable String filter, Map<String, String> headers) throws ApiException {
+    ApiResponse<ListOrders200Response> localVarResponse = listOrdersWithHttpInfo(orgId, page, limit, brandId, brandScope, status, type, orderChannelId, search, filter, headers);
     return localVarResponse.getData();
   }
 
@@ -961,14 +966,15 @@ public class OrdersApi {
    * @param brandId Filter by brand. Pass a brand ID, or \&quot;none\&quot; for records not assigned to any brand. (optional)
    * @param brandScope How the brand context narrows this list: \&quot;own\&quot; returns only rows assigned to the current brand (requires a brand session, a brand-bound token, or the X-Zippendo-Brand header), \&quot;shared\&quot; returns only unassigned organization-wide rows, \&quot;both\&quot; (default) returns both. The X-Zippendo-Brand-Scope header supplies a default when the parameter is omitted. For strictly brand-owned records (orders, shipments), a brand-scoped request combined with \&quot;shared\&quot; returns no rows, since those records are never visible organization-wide from within a brand context. (optional)
    * @param status Order fulfillment status derived from its shipments. (optional)
+   * @param type List sales or returns; sales when omitted. (optional)
    * @param orderChannelId Filter by order channel ID. (optional)
    * @param search Search by order number or customer name/email. (optional)
    * @param filter Advanced filter as a JSON-encoded definition: a &#x60;conjunction&#x60; (&#x60;and&#x60;/&#x60;or&#x60;) over &#x60;conditions&#x60;, each &#x60;{ id, field, operator, value }&#x60; or a nested group. Fields and operators per list are documented under Filtering lists in the API overview. An invalid filter returns 400 &#x60;FILTER_INVALID&#x60;. (optional)
    * @return ApiResponse&lt;ListOrders200Response&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<ListOrders200Response> listOrdersWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String brandId, @javax.annotation.Nullable String brandScope, @javax.annotation.Nullable String status, @javax.annotation.Nullable String orderChannelId, @javax.annotation.Nullable String search, @javax.annotation.Nullable String filter) throws ApiException {
-    return listOrdersWithHttpInfo(orgId, page, limit, brandId, brandScope, status, orderChannelId, search, filter, null);
+  public ApiResponse<ListOrders200Response> listOrdersWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String brandId, @javax.annotation.Nullable String brandScope, @javax.annotation.Nullable String status, @javax.annotation.Nullable String type, @javax.annotation.Nullable String orderChannelId, @javax.annotation.Nullable String search, @javax.annotation.Nullable String filter) throws ApiException {
+    return listOrdersWithHttpInfo(orgId, page, limit, brandId, brandScope, status, type, orderChannelId, search, filter, null);
   }
 
   /**
@@ -980,6 +986,7 @@ public class OrdersApi {
    * @param brandId Filter by brand. Pass a brand ID, or \&quot;none\&quot; for records not assigned to any brand. (optional)
    * @param brandScope How the brand context narrows this list: \&quot;own\&quot; returns only rows assigned to the current brand (requires a brand session, a brand-bound token, or the X-Zippendo-Brand header), \&quot;shared\&quot; returns only unassigned organization-wide rows, \&quot;both\&quot; (default) returns both. The X-Zippendo-Brand-Scope header supplies a default when the parameter is omitted. For strictly brand-owned records (orders, shipments), a brand-scoped request combined with \&quot;shared\&quot; returns no rows, since those records are never visible organization-wide from within a brand context. (optional)
    * @param status Order fulfillment status derived from its shipments. (optional)
+   * @param type List sales or returns; sales when omitted. (optional)
    * @param orderChannelId Filter by order channel ID. (optional)
    * @param search Search by order number or customer name/email. (optional)
    * @param filter Advanced filter as a JSON-encoded definition: a &#x60;conjunction&#x60; (&#x60;and&#x60;/&#x60;or&#x60;) over &#x60;conditions&#x60;, each &#x60;{ id, field, operator, value }&#x60; or a nested group. Fields and operators per list are documented under Filtering lists in the API overview. An invalid filter returns 400 &#x60;FILTER_INVALID&#x60;. (optional)
@@ -987,8 +994,8 @@ public class OrdersApi {
    * @return ApiResponse&lt;ListOrders200Response&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<ListOrders200Response> listOrdersWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String brandId, @javax.annotation.Nullable String brandScope, @javax.annotation.Nullable String status, @javax.annotation.Nullable String orderChannelId, @javax.annotation.Nullable String search, @javax.annotation.Nullable String filter, Map<String, String> headers) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = listOrdersRequestBuilder(orgId, page, limit, brandId, brandScope, status, orderChannelId, search, filter, headers);
+  public ApiResponse<ListOrders200Response> listOrdersWithHttpInfo(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String brandId, @javax.annotation.Nullable String brandScope, @javax.annotation.Nullable String status, @javax.annotation.Nullable String type, @javax.annotation.Nullable String orderChannelId, @javax.annotation.Nullable String search, @javax.annotation.Nullable String filter, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = listOrdersRequestBuilder(orgId, page, limit, brandId, brandScope, status, type, orderChannelId, search, filter, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -1035,7 +1042,7 @@ public class OrdersApi {
     }
   }
 
-  private HttpRequest.Builder listOrdersRequestBuilder(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String brandId, @javax.annotation.Nullable String brandScope, @javax.annotation.Nullable String status, @javax.annotation.Nullable String orderChannelId, @javax.annotation.Nullable String search, @javax.annotation.Nullable String filter, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder listOrdersRequestBuilder(@javax.annotation.Nonnull String orgId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable Integer limit, @javax.annotation.Nullable String brandId, @javax.annotation.Nullable String brandScope, @javax.annotation.Nullable String status, @javax.annotation.Nullable String type, @javax.annotation.Nullable String orderChannelId, @javax.annotation.Nullable String search, @javax.annotation.Nullable String filter, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'orgId' is set
     if (orgId == null) {
       throw new ApiException(400, "Missing the required parameter 'orgId' when calling listOrders");
@@ -1059,6 +1066,8 @@ public class OrdersApi {
     localVarQueryParams.addAll(ApiClient.parameterToPairs("brandScope", brandScope));
     localVarQueryParameterBaseName = "status";
     localVarQueryParams.addAll(ApiClient.parameterToPairs("status", status));
+    localVarQueryParameterBaseName = "type";
+    localVarQueryParams.addAll(ApiClient.parameterToPairs("type", type));
     localVarQueryParameterBaseName = "orderChannelId";
     localVarQueryParams.addAll(ApiClient.parameterToPairs("orderChannelId", orderChannelId));
     localVarQueryParameterBaseName = "search";
@@ -1106,6 +1115,8 @@ public class OrdersApi {
     @javax.annotation.Nullable
     private String status; // Order fulfillment status derived from its shipments. (optional)
     @javax.annotation.Nullable
+    private String type; // List sales or returns; sales when omitted. (optional)
+    @javax.annotation.Nullable
     private String orderChannelId; // Filter by order channel ID. (optional)
     @javax.annotation.Nullable
     private String search; // Search by order number or customer name/email. (optional)
@@ -1119,6 +1130,7 @@ public class OrdersApi {
       this.brandId = builder.brandId;
       this.brandScope = builder.brandScope;
       this.status = builder.status;
+      this.type = builder.type;
       this.orderChannelId = builder.orderChannelId;
       this.search = builder.search;
       this.filter = builder.filter;
@@ -1148,6 +1160,10 @@ public class OrdersApi {
       return status;
     }
     @javax.annotation.Nullable
+    public String type() {
+      return type;
+    }
+    @javax.annotation.Nullable
     public String orderChannelId() {
       return orderChannelId;
     }
@@ -1170,6 +1186,7 @@ public class OrdersApi {
       private String brandId;
       private String brandScope;
       private String status;
+      private String type;
       private String orderChannelId;
       private String search;
       private String filter;
@@ -1196,6 +1213,10 @@ public class OrdersApi {
       }
       public Builder status(@javax.annotation.Nullable String status) {
         this.status = status;
+        return this;
+      }
+      public Builder type(@javax.annotation.Nullable String type) {
+        this.type = type;
         return this;
       }
       public Builder orderChannelId(@javax.annotation.Nullable String orderChannelId) {

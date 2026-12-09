@@ -46,6 +46,7 @@ import com.zippendo.sdk.ApiClient;
   ListOrders200ResponseDataInner.JSON_PROPERTY_CUSTOMER_NAME,
   ListOrders200ResponseDataInner.JSON_PROPERTY_CUSTOMER_EMAIL,
   ListOrders200ResponseDataInner.JSON_PROPERTY_STATUS,
+  ListOrders200ResponseDataInner.JSON_PROPERTY_TYPE,
   ListOrders200ResponseDataInner.JSON_PROPERTY_BRAND_ID,
   ListOrders200ResponseDataInner.JSON_PROPERTY_SUBTOTAL_AMOUNT,
   ListOrders200ResponseDataInner.JSON_PROPERTY_TOTAL_AMOUNT,
@@ -120,6 +121,45 @@ public class ListOrders200ResponseDataInner {
   public static final String JSON_PROPERTY_STATUS = "status";
   @javax.annotation.Nonnull
   private StatusEnum status;
+
+  /**
+   * Whether the order is a sale or a return of one.
+   */
+  public enum TypeEnum {
+    SALE(String.valueOf("sale")),
+    
+    RETURN(String.valueOf("return"));
+
+    private String value;
+
+    TypeEnum(String value) {
+      this.value = value;
+    }
+
+    @JsonValue
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    @JsonCreator
+    public static TypeEnum fromValue(String value) {
+      for (TypeEnum b : TypeEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+  }
+
+  public static final String JSON_PROPERTY_TYPE = "type";
+  @javax.annotation.Nullable
+  private TypeEnum type;
 
   public static final String JSON_PROPERTY_BRAND_ID = "brandId";
   @javax.annotation.Nullable
@@ -347,6 +387,30 @@ public class ListOrders200ResponseDataInner {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setStatus(@javax.annotation.Nonnull StatusEnum status) {
     this.status = status;
+  }
+
+
+  public ListOrders200ResponseDataInner type(@javax.annotation.Nullable TypeEnum type) {
+    this.type = type;
+    return this;
+  }
+
+  /**
+   * Whether the order is a sale or a return of one.
+   * @return type
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public TypeEnum getType() {
+    return type;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setType(@javax.annotation.Nullable TypeEnum type) {
+    this.type = type;
   }
 
 
@@ -657,6 +721,7 @@ public class ListOrders200ResponseDataInner {
         equalsNullable(this.customerName, listOrders200ResponseDataInner.customerName) &&
         equalsNullable(this.customerEmail, listOrders200ResponseDataInner.customerEmail) &&
         Objects.equals(this.status, listOrders200ResponseDataInner.status) &&
+        Objects.equals(this.type, listOrders200ResponseDataInner.type) &&
         Objects.equals(this.brandId, listOrders200ResponseDataInner.brandId) &&
         equalsNullable(this.subtotalAmount, listOrders200ResponseDataInner.subtotalAmount) &&
         equalsNullable(this.totalAmount, listOrders200ResponseDataInner.totalAmount) &&
@@ -676,7 +741,7 @@ public class ListOrders200ResponseDataInner {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, orderNumber, hashCodeNullable(customerName), hashCodeNullable(customerEmail), status, brandId, hashCodeNullable(subtotalAmount), hashCodeNullable(totalAmount), hashCodeNullable(currency), destination, shippingRule, shipmentCount, trackingStatus, orderChannel, createdAt, updatedAt);
+    return Objects.hash(id, orderNumber, hashCodeNullable(customerName), hashCodeNullable(customerEmail), status, type, brandId, hashCodeNullable(subtotalAmount), hashCodeNullable(totalAmount), hashCodeNullable(currency), destination, shippingRule, shipmentCount, trackingStatus, orderChannel, createdAt, updatedAt);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -695,6 +760,7 @@ public class ListOrders200ResponseDataInner {
     sb.append("    customerName: ").append(toIndentedString(customerName)).append("\n");
     sb.append("    customerEmail: ").append(toIndentedString(customerEmail)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    brandId: ").append(toIndentedString(brandId)).append("\n");
     sb.append("    subtotalAmount: ").append(toIndentedString(subtotalAmount)).append("\n");
     sb.append("    totalAmount: ").append(toIndentedString(totalAmount)).append("\n");
@@ -773,6 +839,11 @@ public class ListOrders200ResponseDataInner {
     // add `status` to the URL query string
     if (getStatus() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%sstatus%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getStatus()))));
+    }
+
+    // add `type` to the URL query string
+    if (getType() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%stype%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getType()))));
     }
 
     // add `brandId` to the URL query string

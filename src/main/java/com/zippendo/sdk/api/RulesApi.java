@@ -401,7 +401,7 @@ public class RulesApi {
 
   /**
    * Delete shipping rule
-   * Deletes a shipping rule belonging to the organization.
+   * Deletes a shipping rule belonging to the organization. Returns 409 while a return made with a return method that books with this rule waits for approval or for its return shipment.
    * @param apiRequest {@link APIDeleteShippingRuleRequest}
    * @return DeleteShippingRule200Response
    * @throws ApiException if fails to make API call
@@ -412,7 +412,7 @@ public class RulesApi {
 
   /**
    * Delete shipping rule
-   * Deletes a shipping rule belonging to the organization.
+   * Deletes a shipping rule belonging to the organization. Returns 409 while a return made with a return method that books with this rule waits for approval or for its return shipment.
    * @param apiRequest {@link APIDeleteShippingRuleRequest}
    * @param headers Optional headers to include in the request
    * @return DeleteShippingRule200Response
@@ -428,7 +428,7 @@ public class RulesApi {
 
   /**
    * Delete shipping rule
-   * Deletes a shipping rule belonging to the organization.
+   * Deletes a shipping rule belonging to the organization. Returns 409 while a return made with a return method that books with this rule waits for approval or for its return shipment.
    * @param apiRequest {@link APIDeleteShippingRuleRequest}
    * @return ApiResponse&lt;DeleteShippingRule200Response&gt;
    * @throws ApiException if fails to make API call
@@ -439,7 +439,7 @@ public class RulesApi {
 
   /**
    * Delete shipping rule
-   * Deletes a shipping rule belonging to the organization.
+   * Deletes a shipping rule belonging to the organization. Returns 409 while a return made with a return method that books with this rule waits for approval or for its return shipment.
    * @param apiRequest {@link APIDeleteShippingRuleRequest}
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;DeleteShippingRule200Response&gt;
@@ -453,7 +453,7 @@ public class RulesApi {
 
   /**
    * Delete shipping rule
-   * Deletes a shipping rule belonging to the organization.
+   * Deletes a shipping rule belonging to the organization. Returns 409 while a return made with a return method that books with this rule waits for approval or for its return shipment.
    * @param orgId Organization ID (required)
    * @param ruleId Shipping Rule ID (required)
    * @return DeleteShippingRule200Response
@@ -465,7 +465,7 @@ public class RulesApi {
 
   /**
    * Delete shipping rule
-   * Deletes a shipping rule belonging to the organization.
+   * Deletes a shipping rule belonging to the organization. Returns 409 while a return made with a return method that books with this rule waits for approval or for its return shipment.
    * @param orgId Organization ID (required)
    * @param ruleId Shipping Rule ID (required)
    * @param headers Optional headers to include in the request
@@ -479,7 +479,7 @@ public class RulesApi {
 
   /**
    * Delete shipping rule
-   * Deletes a shipping rule belonging to the organization.
+   * Deletes a shipping rule belonging to the organization. Returns 409 while a return made with a return method that books with this rule waits for approval or for its return shipment.
    * @param orgId Organization ID (required)
    * @param ruleId Shipping Rule ID (required)
    * @return ApiResponse&lt;DeleteShippingRule200Response&gt;
@@ -491,7 +491,7 @@ public class RulesApi {
 
   /**
    * Delete shipping rule
-   * Deletes a shipping rule belonging to the organization.
+   * Deletes a shipping rule belonging to the organization. Returns 409 while a return made with a return method that books with this rule waits for approval or for its return shipment.
    * @param orgId Organization ID (required)
    * @param ruleId Shipping Rule ID (required)
    * @param headers Optional headers to include in the request
