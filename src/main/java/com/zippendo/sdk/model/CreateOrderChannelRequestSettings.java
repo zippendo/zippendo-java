@@ -139,7 +139,7 @@ public class CreateOrderChannelRequestSettings {
   }
 
   /**
-   * WooCommerce store URL.
+   * Store URL of a WooCommerce or Magento channel.
    * @return siteUrl
    */
   @javax.annotation.Nullable
@@ -237,7 +237,7 @@ public class CreateOrderChannelRequestSettings {
   }
 
   /**
-   * Create a shipment automatically when an order arrives.
+   * Send the shipment to the carrier automatically when an incoming order matches a shipping rule.
    * @return autoShipOnCreate
    */
   @javax.annotation.Nullable

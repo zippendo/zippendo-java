@@ -77,7 +77,9 @@ public class ListOrderChannels200ResponseDataInner {
     
     MANUAL(String.valueOf("manual")),
     
-    CUSTOM(String.valueOf("custom"));
+    CUSTOM(String.valueOf("custom")),
+    
+    MAGENTO(String.valueOf("magento"));
 
     private String value;
 

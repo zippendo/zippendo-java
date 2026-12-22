@@ -8,7 +8,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**type** | [**TypeEnum**](#TypeEnum) | Condition type discriminator |  |
-|**priceType** | [**PriceTypeEnum**](#PriceTypeEnum) | Whether to compare against subtotal (before discounts) or total (after discounts) |  |
+|**priceType** | [**PriceTypeEnum**](#PriceTypeEnum) | Which cart value the condition compares. &#x60;subtotal&#x60; is the sum of item price × quantity; &#x60;total&#x60; is the &#x60;totalPriceCents&#x60; sent to the shipping quote endpoint, or the subtotal when it is not sent. Checkout rates compare both against the order value the webshop sends. |  |
 |**operator** | [**OperatorEnum**](#OperatorEnum) | Comparison operator |  |
 |**value** | **BigDecimal** | Price value to compare against |  |
 |**shippingPrice** | **BigDecimal** | Shipping price when condition matches |  |

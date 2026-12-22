@@ -81,7 +81,7 @@ public class CreateShippingRuleRequestConditionsInnerOneOf2 {
   private TypeEnum type;
 
   /**
-   * Whether to compare against subtotal (before discounts) or total (after discounts)
+   * Which cart value the condition compares. &#x60;subtotal&#x60; is the sum of item price × quantity; &#x60;total&#x60; is the &#x60;totalPriceCents&#x60; sent to the shipping quote endpoint, or the subtotal when it is not sent. Checkout rates compare both against the order value the webshop sends.
    */
   public enum PriceTypeEnum {
     SUBTOTAL(String.valueOf("subtotal")),
@@ -168,7 +168,7 @@ public class CreateShippingRuleRequestConditionsInnerOneOf2 {
   }
 
   /**
-   * Whether to compare against subtotal (before discounts) or total (after discounts)
+   * Which cart value the condition compares. &#x60;subtotal&#x60; is the sum of item price × quantity; &#x60;total&#x60; is the &#x60;totalPriceCents&#x60; sent to the shipping quote endpoint, or the subtotal when it is not sent. Checkout rates compare both against the order value the webshop sends.
    * @return priceType
    */
   @javax.annotation.Nullable

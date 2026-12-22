@@ -369,7 +369,7 @@ ApiResponse<[**CreateOrderChannelWebhookSecret201Response**](CreateOrderChannelW
 
 Delete order channel
 
-Deletes an order channel and cascades deletion of its orders.
+Deletes an order channel and its orders, including the channel&#39;s return orders with their refund records and return photos. Its shipments stay, without the link to their order.
 
 ### Example
 
@@ -447,7 +447,7 @@ public class Example {
 
 Delete order channel
 
-Deletes an order channel and cascades deletion of its orders.
+Deletes an order channel and its orders, including the channel&#39;s return orders with their refund records and return photos. Its shipments stay, without the link to their order.
 
 ### Example
 
@@ -1067,7 +1067,7 @@ ApiResponse<[**ListOrderChannels200Response**](ListOrderChannels200Response.md)>
 | **limit** | **Integer** | Items per page (max 100) | [optional] [default to 20] |
 | **brandId** | **String** | Filter by brand. Pass a brand ID, or \&quot;none\&quot; for records not assigned to any brand. | [optional] |
 | **brandScope** | **String** | How the brand context narrows this list: \&quot;own\&quot; returns only rows assigned to the current brand (requires a brand session, a brand-bound token, or the X-Zippendo-Brand header), \&quot;shared\&quot; returns only unassigned organization-wide rows, \&quot;both\&quot; (default) returns both. The X-Zippendo-Brand-Scope header supplies a default when the parameter is omitted. For strictly brand-owned records (orders, shipments), a brand-scoped request combined with \&quot;shared\&quot; returns no rows, since those records are never visible organization-wide from within a brand context. | [optional] [enum: own, shared, both] |
-| **type** | **String** | Filter by channel type. | [optional] [enum: shopify, woocommerce, manual, custom] |
+| **type** | **String** | Filter by channel type. | [optional] [enum: shopify, woocommerce, manual, custom, magento] |
 | **enabled** | **String** | Filter by enabled state. | [optional] |
 | **search** | **String** | Search by channel name. | [optional] |
 

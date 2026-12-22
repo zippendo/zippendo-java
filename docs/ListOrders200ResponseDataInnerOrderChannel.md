@@ -22,6 +22,7 @@ Summary of the order's source channel.
 | WOOCOMMERCE | &quot;woocommerce&quot; |
 | MANUAL | &quot;manual&quot; |
 | CUSTOM | &quot;custom&quot; |
+| MAGENTO | &quot;magento&quot; |
 
 
 

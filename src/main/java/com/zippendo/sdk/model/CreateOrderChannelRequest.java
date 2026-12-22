@@ -52,7 +52,7 @@ public class CreateOrderChannelRequest {
   private String name;
 
   /**
-   * Type of the order channel. Platform channels (Shopify, WooCommerce) are created via their connect flows.
+   * Type of the order channel. Platform channels (Shopify, WooCommerce, Magento) are created via their connect flows.
    */
   public enum TypeEnum {
     MANUAL(String.valueOf("manual")),
@@ -173,7 +173,7 @@ public class CreateOrderChannelRequest {
   }
 
   /**
-   * Type of the order channel. Platform channels (Shopify, WooCommerce) are created via their connect flows.
+   * Type of the order channel. Platform channels (Shopify, WooCommerce, Magento) are created via their connect flows.
    * @return type
    */
   @javax.annotation.Nonnull

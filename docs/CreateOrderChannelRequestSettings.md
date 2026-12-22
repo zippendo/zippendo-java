@@ -8,11 +8,11 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**useWebhooks** | **Boolean** | Use webhooks for real-time order sync. |  [optional] |
-|**siteUrl** | **URI** | WooCommerce store URL. |  [optional] |
+|**siteUrl** | **URI** | Store URL of a WooCommerce or Magento channel. |  [optional] |
 |**autoFulfill** | **Boolean** | Push tracking back to the platform when a shipment is dispatched. Enabled by default (opt-out) — set to false to disable write-back; an unset value still syncs. |  [optional] |
 |**autoSync** | **Boolean** | Periodically poll the channel for new orders. |  [optional] |
 |**syncIntervalMinutes** | **Integer** | Polling interval in minutes (5-1440). |  [optional] |
-|**autoShipOnCreate** | **Boolean** | Create a shipment automatically when an order arrives. |  [optional] |
+|**autoShipOnCreate** | **Boolean** | Send the shipment to the carrier automatically when an incoming order matches a shipping rule. |  [optional] |
 |**defaultCarrierId** | **String** | Default carrier ID for auto-shipping. |  [optional] |
 |**defaultProductId** | **String** | Default carrier product ID for auto-shipping. |  [optional] |
 |**defaultAddressId** | **String** | Default sender address ID for auto-shipping. |  [optional] |

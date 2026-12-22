@@ -623,7 +623,7 @@ public class OrderChannelsApi {
 
   /**
    * Delete order channel
-   * Deletes an order channel and cascades deletion of its orders.
+   * Deletes an order channel and its orders, including the channel&#39;s return orders with their refund records and return photos. Its shipments stay, without the link to their order.
    * @param apiRequest {@link APIDeleteOrderChannelRequest}
    * @return RevokeApiToken200Response
    * @throws ApiException if fails to make API call
@@ -634,7 +634,7 @@ public class OrderChannelsApi {
 
   /**
    * Delete order channel
-   * Deletes an order channel and cascades deletion of its orders.
+   * Deletes an order channel and its orders, including the channel&#39;s return orders with their refund records and return photos. Its shipments stay, without the link to their order.
    * @param apiRequest {@link APIDeleteOrderChannelRequest}
    * @param headers Optional headers to include in the request
    * @return RevokeApiToken200Response
@@ -650,7 +650,7 @@ public class OrderChannelsApi {
 
   /**
    * Delete order channel
-   * Deletes an order channel and cascades deletion of its orders.
+   * Deletes an order channel and its orders, including the channel&#39;s return orders with their refund records and return photos. Its shipments stay, without the link to their order.
    * @param apiRequest {@link APIDeleteOrderChannelRequest}
    * @return ApiResponse&lt;RevokeApiToken200Response&gt;
    * @throws ApiException if fails to make API call
@@ -661,7 +661,7 @@ public class OrderChannelsApi {
 
   /**
    * Delete order channel
-   * Deletes an order channel and cascades deletion of its orders.
+   * Deletes an order channel and its orders, including the channel&#39;s return orders with their refund records and return photos. Its shipments stay, without the link to their order.
    * @param apiRequest {@link APIDeleteOrderChannelRequest}
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;RevokeApiToken200Response&gt;
@@ -675,7 +675,7 @@ public class OrderChannelsApi {
 
   /**
    * Delete order channel
-   * Deletes an order channel and cascades deletion of its orders.
+   * Deletes an order channel and its orders, including the channel&#39;s return orders with their refund records and return photos. Its shipments stay, without the link to their order.
    * @param orgId Organization ID. (required)
    * @param channelId Order channel ID. (required)
    * @return RevokeApiToken200Response
@@ -687,7 +687,7 @@ public class OrderChannelsApi {
 
   /**
    * Delete order channel
-   * Deletes an order channel and cascades deletion of its orders.
+   * Deletes an order channel and its orders, including the channel&#39;s return orders with their refund records and return photos. Its shipments stay, without the link to their order.
    * @param orgId Organization ID. (required)
    * @param channelId Order channel ID. (required)
    * @param headers Optional headers to include in the request
@@ -701,7 +701,7 @@ public class OrderChannelsApi {
 
   /**
    * Delete order channel
-   * Deletes an order channel and cascades deletion of its orders.
+   * Deletes an order channel and its orders, including the channel&#39;s return orders with their refund records and return photos. Its shipments stay, without the link to their order.
    * @param orgId Organization ID. (required)
    * @param channelId Order channel ID. (required)
    * @return ApiResponse&lt;RevokeApiToken200Response&gt;
@@ -713,7 +713,7 @@ public class OrderChannelsApi {
 
   /**
    * Delete order channel
-   * Deletes an order channel and cascades deletion of its orders.
+   * Deletes an order channel and its orders, including the channel&#39;s return orders with their refund records and return photos. Its shipments stay, without the link to their order.
    * @param orgId Organization ID. (required)
    * @param channelId Order channel ID. (required)
    * @param headers Optional headers to include in the request
